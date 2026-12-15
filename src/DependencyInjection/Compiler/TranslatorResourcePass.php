@@ -41,9 +41,9 @@ final class TranslatorResourcePass implements CompilerPassInterface
         }
 
         // the toolbar panel needs the translation collector of the profiler
-        if ($container->hasDefinition('translator.data_collector')) {
+        if ($container->hasDefinition('data_collector.translation')) {
             $collector = new Definition(TranslationsDataCollector::class, [
-                new Reference('translator.data_collector'),
+                new Reference('data_collector.translation'),
                 new Reference('hg_translator.admin.translation'),
             ]);
             $collector->addTag('data_collector', ['id' => 'hgabka_translator', 'template' => TranslationsDataCollector::getTemplate()]);

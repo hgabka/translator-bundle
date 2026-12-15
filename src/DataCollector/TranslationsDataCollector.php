@@ -73,6 +73,15 @@ final class TranslationsDataCollector extends AbstractDataCollector implements L
         return $this->data['missing'] ?? 0;
     }
 
+    /**
+     * Must match the id of the data_collector tag: the profiler finds the template by it.
+     */
+    #[Override]
+    public function getName(): string
+    {
+        return 'hgabka_translator';
+    }
+
     public static function getTemplate(): string
     {
         return '@HgabkaTranslator/Toolbar/translator.html.twig';
