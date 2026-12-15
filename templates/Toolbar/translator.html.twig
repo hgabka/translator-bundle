@@ -1,0 +1,46 @@
+{% extends '@WebProfiler/Profiler/layout.html.twig' %}
+
+{% block toolbar %}
+    {% set icon %}
+        {{ include('@WebProfiler/Icon/translation.svg') }}
+        <span class="sf-toolbar-value">{{ collector.keys|length }}</span>
+    {% endset %}
+    {% set text %}
+        <div class="sf-toolbar-info-piece">
+            <b>{{ 'hg_translator.toolbar.used'|trans({}, 'messages') }}</b>
+            <span class="sf-toolbar-status">{{ collector.keys|length }}</span>
+        </div>
+        <div class="sf-toolbar-info-piece">
+            <b>{{ 'hg_translator.toolbar.missing'|trans({}, 'messages') }}</b>
+            <span class="sf-toolbar-status {{ collector.missingCount > 0 ? 'sf-toolbar-status-red' }}">{{ collector.missingCount }}</span>
+        </div>
+    {% endset %}
+    {{ include('@WebProfiler/Profiler/toolbar_item.html.twig', {link: profiler_url, status: collector.missingCount > 0 ? 'red'}) }}
+{% endblock %}
+
+{% block menu %}
+    <span class="label {{ collector.missingCount > 0 ? 'label-status-error' }}">
+        <span class="icon">{{ include('@WebProfiler/Icon/translation.svg') }}</span>
+        <strong>{{ 'hg_translator.toolbar.title'|trans({}, 'messages') }}</strong>
+    </span>
+{% endblock %}
+
+{% block panel %}
+    <h2>{{ 'hg_translator.toolbar.title'|trans({}, 'messages') }}</h2>
+    <table>
+        <thead>
+            <tr><th>{{ 'hg_translator.label.domain'|trans({}, 'messages') }}</th><th>{{ 'hg_translator.label.keyword'|trans({}, 'messages') }}</th><th>Locale</th><th>#</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for key in collector.keys %}
+            <tr class="{{ key.missing ? 'status-error' }}">
+                <td>{{ key.domain }}</td>
+                <td>{{ key.id }}</td>
+                <td>{{ key.locale }}</td>
+                <td>{{ key.count }}</td>
+                <td>{% if key.url %}<a href="{{ key.url }}" target="_blank" rel="noopener">{{ 'hg_translator.toolbar.edit'|trans({}, 'messages') }}</a>{% endif %}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

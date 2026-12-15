@@ -1,0 +1,50 @@
+hg_translator:
+    group: Übersetzungen
+    admin:
+      label: Übersetzungen
+    label:
+      domain: Domain
+      keyword: Schlüssel
+      text: Text
+      missing: Fehlende Übersetzung
+    block:
+      texts: Texte
+      key: Schlüssel
+    action:
+      csv_export: CSV-Export
+      csv_import: CSV-Import
+      files_import: Import aus Dateien
+      cache_clear: Cache leeren
+    import:
+      force: Vorhandene Texte überschreiben
+      submit: Importieren
+      cancel: Abbrechen
+      csv:
+        file: CSV-Datei
+        help: 'Spalten: domain, key, danach eine Spalte je Sprache. Leere Zellen werden übersprungen; ein Import löscht nie etwas.'
+      files:
+        help: Lädt die Übersetzungsdateien des Projekts und der konfigurierten Bundles in die Datenbank. Standardmäßig werden nur fehlende Texte ergänzt.
+    flash:
+      imported: 'Import abgeschlossen: %created% neu, %updated% überschrieben, %skipped% unverändert.'
+      cache_cleared: Der Übersetzungs-Cache wurde geleert (%files% Dateien).
+    columns:
+      label: Sichtbare Sprachen
+    inline:
+      error: Der Text konnte nicht gespeichert werden.
+      hint: 'Strg+Enter oder Klick außerhalb: speichern, Esc: abbrechen'
+    toolbar:
+      title: Übersetzungen
+      used: Verwendete Schlüssel
+      missing: Fehlende Schlüssel
+      edit: Bearbeiten
+
+# Sonata (underscore label strategy)
+breadcrumb:
+    link_translation_list: Übersetzungen
+    link_translation_create: Neue Übersetzung
+    link_translation_edit: Bearbeiten
+    link_translation_csv_import: CSV-Import
+    link_translation_files_import: Import aus Dateien
+form:
+    group_hg_translator_block_key: Schlüssel
+    group_hg_translator_block_texts: Texte

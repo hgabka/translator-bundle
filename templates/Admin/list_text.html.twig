@@ -1,0 +1,9 @@
+{% set locale = field_description.option('locale') %}
+{% set text = object.text(locale) ?? '' %}
+<td class="sonata-ba-list-field sonata-ba-list-field-text" data-column-locale="{{ locale }}">
+    {%- if admin.hasAccess('edit', object) -%}
+        <div class="hg-translator-text{{ text == '' ? ' is-empty' }}" data-id="{{ object.id }}" data-locale="{{ locale }}" data-text="{{ text }}">{{ text }}</div>
+    {%- else -%}
+        {{ text }}
+    {%- endif -%}
+</td>

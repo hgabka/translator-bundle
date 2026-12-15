@@ -1,0 +1,108 @@
+# hgabka/translator-bundle
+
+Adatbázisban tárolt fordítások Sonata adminnal. A Symfony `Translator` osztályát nem cseréli le: egy `database` loadert ad hozzá, ezért az adatbázis szövegei felülírják a fájlokban lévőket, ami nincs az adatbázisban, azt a fájlok adják.
+
+- Sonata admin: lista nyelvenként egy oszloppal, **szerkesztés a listában**, szűrők (domain, kulcs, szöveg, hiányzó fordítás), nyelvenként tabos űrlap (a2lix)
+- Import fájlokból (`translations/` és beállított bundle-ök), CSV export és import
+- Cache karbantartás: automatikus ürítés mentéskor, parancs és admin gomb
+- Toolbar panel: az oldalon használt és hiányzó kulcsok, szerkesztő linkkel (debug módban)
+
+## Telepítés
+
+```bash
+composer require hgabka/translator-bundle
+```
+
+A bundle a `config/bundles.php`-ba kerül (`Hgabka\TranslatorBundle\HgabkaTranslatorBundle`), a Doctrine mappinget magától regisztrálja. Utána migráció a `hg_translator_translation` és `hg_translator_value` táblákra:
+
+```bash
+bin/console doctrine:migrations:diff
+bin/console doctrine:migrations:migrate
+```
+
+Szükséges még: `hgabka/utils-bundle`, `hgabka/doctrine-translatable-bundle`, `a2lix/translation-form-bundle`, Sonata admin.
+
+## Konfiguráció
+
+```yaml
+hgabka_translator:
+    locales: [hu, en]        # üres: a "requiredlocales" paraméter ("hu|en" is jó), azután az alapnyelv
+    list:
+        default_locales: []  # a listában alapból látszó nyelvoszlopok; üres: 3 nyelvig mind, utána az első 3
+    domains:                 # domain: címke, alapból csak a messages
+        messages: Frontend fordítások
+        admin: Admin fordítások
+    cache:
+        pool: cache.app      # a DB katalógusok cache pool-ja
+        ttl: null            # másodperc; null: törlésig
+    import:
+        bundles: []          # a projekt translations/ mappáján túl ezeknek a bundle-öknek a fordításait is importálja
+```
+
+### Domainek
+
+A szerkesztő az űrlapon a konfigurált domainek közül választ (legördülő), nem írhat be szabad szöveget. A címke az admin fordítási domainjében (`messages`) fordítódik, ezért fordítási kulcs is lehet. Ha csak egy domain van (az alapértelmezett `messages`), az űrlap csak kiírja, a lista szűrője is ehhez igazodik. Új kulcs az első konfigurált domainnel indul.
+
+Ha egy meglévő kulcs olyan domainben van, ami már nincs a konfigban (pl. régi import), az az érték megmarad választhatóként, így a rekord továbbra is szerkeszthető.
+
+Az import (fájlokból és CSV) **csak a konfigurált domainekbe** ír, a többi sort kihagyja, ezért a projekt `translations/` mappájából nem kerül be például a `validators` vagy a `security` domain, hacsak fel nem veszed.
+
+> A Sonata az admin saját feliratait (breadcrumb, címkék, gombok) az admin `translation_domain`-jében, vagyis a `messages`-ben fordítja. Ha ezeket a feliratokat az adatbázisból akarod felülírni, a rekord domainje `messages` legyen.
+
+### Nyelvek a listában
+
+Három nyelvig a lista minden nyelvhez külön oszlopot mutat. Háromnál több nyelvnél a lista fölött egy „Látható nyelvek” választó jelenik meg: a kiválasztott nyelvek oszlopai látszanak, a választást a böngésző megjegyzi (nem kell semmit menteni). Az alapértelmezett látható oszlopokat a `list.default_locales` állítja, ennek hiányában az első 3 nyelv. A „hiányzó fordítás” szűrő és a CSV export a rejtett nyelvekre is működik.
+
+### Cache
+
+A nyelvenkénti katalógus egy Symfony cache pool-ban van (`hgabka_translator.cache.pool`), a Symfony saját lefordított katalógusfájljai mellett. Mentés, import vagy törlés után (bárhonnan, nem csak az adminból) mindkettő automatikusan törlődik. Kézzel:
+
+```bash
+bin/console hgabka:translator:cache:clear
+```
+
+vagy az admin lista „Cache ürítése” gombjával.
+
+**Átállás Redisre kódmódosítás nélkül**: csak egy pool-t kell definiálni és megadni:
+
+```yaml
+framework:
+    cache:
+        pools:
+            cache.hgabka_translator:
+                adapter: cache.adapter.redis
+                provider: '%env(REDIS_DSN)%'
+
+hgabka_translator:
+    cache:
+        pool: cache.hgabka_translator
+```
+
+Több szerveren a pool közös (Redis), a Symfony saját `catalogue.*` fájljait pedig minden szerver a saját cache mappájában tartja; ezeket a `hgabka:translator:cache:clear` törli, telepítéskor érdemes lefuttatni.
+
+## Jogosultságok
+
+A Sonata szerepkör handler szerepköreit használja, az admin service id-ja `hg_translator.admin.translation`:
+
+`ROLE_HG_TRANSLATOR_ADMIN_TRANSLATION_{LIST,CREATE,EDIT,DELETE,EXPORT,ALL}`
+
+Az import `create` és `edit`, az export `export`, a cache ürítés `edit` jogot kér. Pl.:
+
+```yaml
+security:
+    role_hierarchy:
+        ROLE_TRANSLATOR_ADMIN: [ROLE_HG_TRANSLATOR_ADMIN_TRANSLATION_ALL]
+```
+
+> **Biztonság:** a fordítást szerkesztő felhasználó HTML-t is beírhat, ami ott, ahol egy sablon `|raw`-val írja ki a fordítást, lefut. Ezt a szerepkört csak megbízható felhasználó kapja.
+
+## Import / export
+
+- Fájlokból: admin „Import fájlokból” vagy `bin/console hgabka:translator:import [--force] [--bundle=NévBundle]`. Alapból csak a hiányzó szövegeket adja hozzá, `--force`-szal felülír.
+- CSV oszlopok: `domain, key, <nyelvek>`. Az import az üres cellákat kihagyja, törölni nem töröl. A `= + - @` kezdetű cellák exportkor védő aposztrófot kapnak (táblázatkezelő formulák ellen), importkor ez lekerül.
+
+## Tesztek
+
+```bash
+php vendor/bin/phpunit
+```

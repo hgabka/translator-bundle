@@ -1,0 +1,9 @@
+{% set route = item.route|default(null) %}
+{% if route and admin.hasRoute(route) %}
+    <li>
+        <a class="sonata-action-element" href="{{ route == 'cache_clear' ? admin.generateUrl(route, {'_token': csrf_token('hg_translator_clear_cache')}) : admin.generateUrl(route) }}">
+            <i class="fas {{ {'csv_export': 'fa-file-export', 'csv_import': 'fa-file-csv', 'files_import': 'fa-file-import', 'cache_clear': 'fa-broom'}[route] }}" aria-hidden="true"></i>
+            {{ ('hg_translator.action.' ~ route)|trans({}, 'messages') }}
+        </a>
+    </li>
+{% endif %}

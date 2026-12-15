@@ -1,0 +1,111 @@
+{% extends '@SonataAdmin/CRUD/base_list.html.twig' %}
+
+{% block list_header %}
+    <div id="hg-translator-inline"
+         data-url="{{ admin.generateUrl('inline_save') }}"
+         data-token="{{ csrf_token('hg_translator_inline') }}"
+         data-error="{{ 'hg_translator.inline.error'|trans({}, 'messages') }}"
+         data-hint="{{ 'hg_translator.inline.hint'|trans({}, 'messages') }}"></div>
+    {% if admin.localeNames|length > 3 %}
+        <div id="hg-translator-columns" class="hg-translator-columns"
+             data-default="{{ admin.defaultListLocales|json_encode|e('html_attr') }}">
+            <strong>{{ 'hg_translator.columns.label'|trans({}, 'messages') }}:</strong>
+            {% for code, name in admin.localeNames %}
+                <label class="checkbox-inline"><input type="checkbox" value="{{ code }}"> {{ name }}</label>
+            {% endfor %}
+        </div>
+    {% endif %}
+    <style>
+        .hg-translator-text { cursor: text; min-width: 160px; white-space: pre-wrap; }
+        .hg-translator-text:hover { background: #fffbe6; }
+        .hg-translator-text.is-empty { background: #fdecea; }
+        .hg-translator-text textarea { width: 100%; min-height: 60px; }
+        .hg-translator-text.is-saving { opacity: .5; }
+        .hg-translator-columns { margin-bottom: 10px; }
+        .hg-translator-columns label { margin-left: 12px; font-weight: normal; }
+    </style>
+    <script>
+        // which locale columns are shown: remembered in the browser, applied to the header and every row
+        document.addEventListener('DOMContentLoaded', function () {
+            var box = document.getElementById('hg-translator-columns');
+            var key = 'hg_translator_visible_locales';
+            var firstCells = {};
+            document.querySelectorAll('td[data-column-locale]').forEach(function (td) {
+                if (!(td.dataset.columnLocale in firstCells)) { firstCells[td.dataset.columnLocale] = td.cellIndex; }
+            });
+            var rows = document.querySelectorAll('table.table tr');
+
+            function apply(visible) {
+                Object.keys(firstCells).forEach(function (locale) {
+                    var show = visible === null || visible.indexOf(locale) !== -1;
+                    rows.forEach(function (row) {
+                        var cell = row.cells[firstCells[locale]];
+                        if (cell) { cell.style.display = show ? '' : 'none'; }
+                    });
+                });
+            }
+
+            if (!box) { apply(null); return; }
+            var available = Array.prototype.map.call(box.querySelectorAll('input'), function (i) { return i.value; });
+            var visible;
+            try { visible = JSON.parse(localStorage.getItem(key)); } catch (e) { visible = null; }
+            visible = Array.isArray(visible) ? visible.filter(function (l) { return available.indexOf(l) !== -1; }) : [];
+            if (visible.length === 0) { visible = JSON.parse(box.dataset.default); }
+
+            box.querySelectorAll('input').forEach(function (input) {
+                input.checked = visible.indexOf(input.value) !== -1;
+                input.addEventListener('change', function () {
+                    visible = Array.prototype.filter.call(box.querySelectorAll('input'), function (i) { return i.checked; })
+                        .map(function (i) { return i.value; });
+                    try { localStorage.setItem(key, JSON.stringify(visible)); } catch (e) { /* private mode */ }
+                    apply(visible);
+                });
+            });
+            apply(visible);
+        });
+        document.addEventListener('click', function (event) {
+            var cell = event.target.closest('.hg-translator-text');
+            var config = document.getElementById('hg-translator-inline');
+            if (!cell || !config || cell.querySelector('textarea')) { return; }
+            var original = cell.dataset.text || '';
+            var area = document.createElement('textarea');
+            area.value = original;
+            area.title = config.dataset.hint;
+            cell.textContent = '';
+            cell.appendChild(area);
+            area.focus();
+
+            var finished = false;
+            function show(text) {
+                cell.dataset.text = text;
+                cell.textContent = text;
+                cell.classList.toggle('is-empty', text === '');
+            }
+            function cancel() { finished = true; show(original); }
+            function save() {
+                if (finished) { return; }
+                finished = true;
+                if (area.value === original) { show(original); return; }
+                var body = new FormData();
+                body.append('id', cell.dataset.id);
+                body.append('locale', cell.dataset.locale);
+                body.append('text', area.value);
+                body.append('_token', config.dataset.token);
+                cell.classList.add('is-saving');
+                fetch(config.dataset.url, { method: 'POST', body: body, headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                    .then(function (response) { return response.json(); })
+                    .then(function (result) {
+                        if (!result.ok) { throw new Error(result.error); }
+                        show(result.text);
+                    })
+                    .catch(function () { alert(config.dataset.error); show(original); })
+                    .finally(function () { cell.classList.remove('is-saving'); });
+            }
+            area.addEventListener('blur', save);
+            area.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') { e.preventDefault(); cancel(); }
+                if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); save(); }
+            });
+        });
+    </script>
+{% endblock %}

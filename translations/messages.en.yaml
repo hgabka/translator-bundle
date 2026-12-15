@@ -1,0 +1,50 @@
+hg_translator:
+    group: Translations
+    admin:
+      label: Translations
+    label:
+      domain: Domain
+      keyword: Key
+      text: Text
+      missing: Missing translation
+    block:
+      texts: Texts
+      key: Key
+    action:
+      csv_export: CSV export
+      csv_import: CSV import
+      files_import: Import from files
+      cache_clear: Clear cache
+    import:
+      force: Overwrite existing texts
+      submit: Import
+      cancel: Cancel
+      csv:
+        file: CSV file
+        help: 'Columns: domain, key, then one column per locale. Empty cells are skipped; an import never deletes anything.'
+      files:
+        help: Loads the translation files of the project translations directory and of the configured bundles into the database. By default only the missing texts are added.
+    flash:
+      imported: 'Import finished: %created% created, %updated% overwritten, %skipped% unchanged texts.'
+      cache_cleared: The translation cache is cleared (%files% files).
+    columns:
+      label: Visible languages
+    inline:
+      error: The text could not be saved.
+      hint: 'Ctrl+Enter or click outside: save, Esc: cancel'
+    toolbar:
+      title: Translations
+      used: Used keys
+      missing: Missing keys
+      edit: Edit
+
+# Sonata (underscore label strategy)
+breadcrumb:
+    link_translation_list: Translations
+    link_translation_create: New translation
+    link_translation_edit: Edit
+    link_translation_csv_import: CSV import
+    link_translation_files_import: Import from files
+form:
+    group_hg_translator_block_key: Key
+    group_hg_translator_block_texts: Texts

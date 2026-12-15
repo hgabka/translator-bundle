@@ -1,0 +1,17 @@
+{% extends base_template %}
+
+{% block title %}{{ 'hg_translator.action.csv_import'|trans({}, 'messages') }}{% endblock %}
+{% block navbar_title %}{{ block('title') }}{% endblock %}
+
+{% block sonata_admin_content %}
+    <div class="box box-primary">
+        <div class="box-body">
+            <p>{{ 'hg_translator.import.csv.help'|trans({}, 'messages') }}</p>
+            {{ form_start(form) }}
+                {{ form_widget(form) }}
+                <button type="submit" class="btn btn-primary">{{ 'hg_translator.import.submit'|trans({}, 'messages') }}</button>
+                <a class="btn btn-default" href="{{ admin.generateUrl('list') }}">{{ 'hg_translator.import.cancel'|trans({}, 'messages') }}</a>
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,50 @@
+hg_translator:
+    group: Fordítások
+    admin:
+      label: Fordítások
+    label:
+      domain: Domain
+      keyword: Kulcs
+      text: Szöveg
+      missing: Hiányzó fordítás
+    block:
+      texts: Szövegek
+      key: Kulcs
+    action:
+      csv_export: CSV export
+      csv_import: CSV import
+      files_import: Import fájlokból
+      cache_clear: Cache ürítése
+    import:
+      force: Meglévő szövegek felülírása
+      submit: Import
+      cancel: Mégse
+      csv:
+        file: CSV fájl
+        help: 'Oszlopok: domain, key, majd nyelvenként egy oszlop. Az üres cellákat az import kihagyja, törölni nem töröl.'
+      files:
+        help: A projekt translations mappájának és a beállított bundle-ök fordítófájljainak betöltése az adatbázisba. Alapból csak a hiányzó szövegek kerülnek be.
+    flash:
+      imported: 'Import kész: %created% új, %updated% felülírt, %skipped% változatlan szöveg.'
+      cache_cleared: A fordítások cache-e törölve (%files% fájl).
+    columns:
+      label: Látható nyelvek
+    inline:
+      error: A mentés nem sikerült.
+      hint: 'Ctrl+Enter vagy kattintás kívül: mentés, Esc: mégse'
+    toolbar:
+      title: Fordítások
+      used: Használt kulcsok
+      missing: Hiányzó kulcsok
+      edit: Szerkesztés
+
+# Sonata (underscore label strategy)
+breadcrumb:
+    link_translation_list: Fordítások
+    link_translation_create: Új fordítás
+    link_translation_edit: Szerkesztés
+    link_translation_csv_import: CSV import
+    link_translation_files_import: Import fájlokból
+form:
+    group_hg_translator_block_key: Kulcs
+    group_hg_translator_block_texts: Szövegek
