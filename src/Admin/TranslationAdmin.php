@@ -105,6 +105,16 @@ class TranslationAdmin extends AbstractAdmin
     }
 
     /**
+     * The translated label of a domain; the domain itself when it is not among the configured ones.
+     */
+    public function getDomainLabel(string $domain): string
+    {
+        $label = $this->domains[$domain] ?? null;
+
+        return null === $label ? $domain : $this->getTranslator()->trans($label, [], 'messages');
+    }
+
+    /**
      * @return array<string, string> domain => label
      */
     public function getDomains(): array
@@ -201,7 +211,11 @@ class TranslationAdmin extends AbstractAdmin
     protected function configureListFields(ListMapper $list): void
     {
         $list
-            ->add('domain', null, ['label' => 'hg_translator.label.domain', 'sortable' => true])
+            ->add('domain', null, [
+                'label' => 'hg_translator.label.domain',
+                'sortable' => true,
+                'template' => '@HgabkaTranslator/Admin/list_domain.html.twig',
+            ])
             ->add('keyword', null, ['label' => 'hg_translator.label.keyword', 'sortable' => true])
         ;
         foreach ($this->locales as $locale) {
