@@ -1,4 +1,6 @@
 hg_translator:
+    domain:
+      messages: Default
     group: Translations
     admin:
       label: Translations

@@ -1,4 +1,6 @@
 hg_translator:
+    domain:
+      messages: Alapértelmezett
     group: Fordítások
     admin:
       label: Fordítások

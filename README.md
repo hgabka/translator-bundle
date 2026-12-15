@@ -29,9 +29,9 @@ hgabka_translator:
     locales: [hu, en]        # üres: a "requiredlocales" paraméter ("hu|en" is jó), azután az alapnyelv
     list:
         default_locales: []  # a listában alapból látszó nyelvoszlopok; üres: 3 nyelvig mind, utána az első 3
-    domains:                 # domain: címke, alapból csak a messages
-        messages: Frontend fordítások
-        admin: Admin fordítások
+    domains:                 # domain: címke (fordítási kulcs), alapból csak a messages
+        messages: app.translator.domain.frontend
+        admin: app.translator.domain.admin
     cache:
         pool: cache.app      # a DB katalógusok cache pool-ja
         ttl: null            # másodperc; null: törlésig
@@ -41,7 +41,7 @@ hgabka_translator:
 
 ### Domainek
 
-A szerkesztő az űrlapon a konfigurált domainek közül választ (legördülő), nem írhat be szabad szöveget. A címke az admin fordítási domainjében (`messages`) fordítódik, ezért fordítási kulcs is lehet. Ha csak egy domain van (az alapértelmezett `messages`), az űrlap csak kiírja, a lista szűrője is ehhez igazodik. Új kulcs az első konfigurált domainnel indul.
+A szerkesztő az űrlapon a konfigurált domainek közül választ (legördülő), nem írhat be szabad szöveget. A címke a `messages` domain fordítási kulcsa, ezért nyelvenként fordítható (az űrlapon, a szűrőben és a listában is a lefordított név látszik; ha a kulcshoz nincs fordítás, a kulcs jelenik meg). Alapból a bundle saját `hg_translator.domain.messages` kulcsát használja. Ha csak egy domain van (az alapértelmezett `messages`), az űrlap csak kiírja, a lista szűrője is ehhez igazodik. Új kulcs az első konfigurált domainnel indul.
 
 Ha egy meglévő kulcs olyan domainben van, ami már nincs a konfigban (pl. régi import), az az érték megmarad választhatóként, így a rekord továbbra is szerkeszthető.
 
@@ -112,3 +112,7 @@ php vendor/bin/phpunit
 ### 8.10.0
 
 - Első kiadás: adatbázisban tárolt fordítások Sonata adminnal (inline szerkesztés, a2lix nyelvi tabok, konfigurálható domainek, nyelvoszlop-választó), konfigurálható cache pool (Redis is), CSV export/import, import fájlokból, cache parancsok és toolbar panel.
+
+### 8.10.1
+
+- A domain címkéje (`domains`) fordítási kulcs, a lista domain oszlopa is a lefordított címkét mutatja (a nyers domain a `title`-ben); az alapértelmezett címke a bundle `hg_translator.domain.messages` kulcsa.
