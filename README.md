@@ -106,3 +106,9 @@ security:
 ```bash
 php vendor/bin/phpunit
 ```
+
+## Változások
+
+### 8.10.0
+
+- Első kiadás: adatbázisban tárolt fordítások Sonata adminnal (inline szerkesztés, a2lix nyelvi tabok, konfigurálható domainek, nyelvoszlop-választó), konfigurálható cache pool (Redis is), CSV export/import, import fájlokból, cache parancsok és toolbar panel.

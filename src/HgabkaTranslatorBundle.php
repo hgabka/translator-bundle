@@ -4,6 +4,7 @@ namespace Hgabka\TranslatorBundle;
 
 use Hgabka\TranslatorBundle\DependencyInjection\Compiler\TranslatorResourcePass;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
+use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
@@ -104,6 +105,7 @@ class HgabkaTranslatorBundle extends AbstractBundle
     {
         parent::build($container);
 
-        $container->addCompilerPass(new TranslatorResourcePass());
+        // before the ProfilerPass of the FrameworkBundle, which collects the data_collector tagged services
+        $container->addCompilerPass(new TranslatorResourcePass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, 10);
     }
 }
