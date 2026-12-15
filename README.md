@@ -116,3 +116,7 @@ php vendor/bin/phpunit
 ### 8.10.1
 
 - A domain címkéje (`domains`) fordítási kulcs, a lista domain oszlopa is a lefordított címkét mutatja (a nyers domain a `title`-ben); az alapértelmezett címke a bundle `hg_translator.domain.messages` kulcsa.
+
+### 8.10.2
+
+- Javítás: a lista oldalcíme (`title` és `navbar_title`) a lista saját sablonjában is meg van adva, így az olyan projektekben is megjelenik, ahol a lista sablon a breadcrumbból építi a címet.

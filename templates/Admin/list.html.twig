@@ -1,5 +1,9 @@
 {% extends '@SonataAdmin/CRUD/base_list.html.twig' %}
 
+{# the title of the page: the base template of the list gives none (the project's own base list may build it from the breadcrumbs) #}
+{% block title %}{{ 'hg_translator.admin.label'|trans({}, 'messages') }}{% endblock %}
+{% block navbar_title %}{{ block('title') }}{% endblock %}
+
 {% block list_header %}
     <div id="hg-translator-inline"
          data-url="{{ admin.generateUrl('inline_save') }}"
