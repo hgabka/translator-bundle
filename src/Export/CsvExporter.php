@@ -25,13 +25,9 @@ final class CsvExporter
             throw new RuntimeException('The temporary stream cannot be opened.');
         }
 
-        $this->put($stream, ['domain', 'key', 'description', ...$locales]);
-        foreach ($translations as $translation) {
-            $row = [$translation->domain, $translation->keyword, $translation->description ?? ''];
-            foreach ($locales as $locale) {
-                $row[] = $translation->getText($locale) ?? '';
-            }
-            $this->put($stream, array_map(CsvFormat::protect(...), $row));
+        foreach (TableRows::of($translations, $locales) as $index => $row) {
+            // the header is ours, only the data can look like a formula
+            $this->put($stream, 0 === $index ? $row : array_map(CsvFormat::protect(...), $row));
         }
 
         rewind($stream);

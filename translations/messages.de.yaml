@@ -16,17 +16,21 @@ hg_translator:
       texts: Texte
       key: Schlüssel
     action:
-      csv_export: CSV-Export
-      csv_import: CSV-Import
+      table_export: Export
+      table_import: Import
       files_import: Import aus Dateien
       cache_clear: Cache leeren
+    export:
+      format: Format
+      help: 'Alle Schlüssel mit allen Sprachen: domain, key, description, danach eine Spalte je Sprache.'
+      submit: Herunterladen
     import:
       force: Vorhandene Texte überschreiben
       submit: Importieren
       cancel: Abbrechen
-      csv:
-        file: CSV-Datei
-        help: 'Spalten: domain, key, danach eine Spalte je Sprache. Leere Zellen werden übersprungen; ein Import löscht nie etwas.'
+      table:
+        file: CSV- oder XLSX-Datei
+        help: 'Spalten: domain, key, description (optional), danach eine Spalte je Sprache. Bei XLSX wird das erste Blatt gelesen. Leere Zellen werden übersprungen; ein Import löscht nie etwas.'
       files:
         help: Lädt die Übersetzungsdateien des Projekts und der konfigurierten Bundles in die Datenbank. Standardmäßig werden nur fehlende Texte ergänzt.
     flash:
@@ -48,7 +52,8 @@ breadcrumb:
     link_translation_list: Übersetzungen
     link_translation_create: Neue Übersetzung
     link_translation_edit: Bearbeiten
-    link_translation_csv_import: CSV-Import
+    link_translation_table_export: Export
+    link_translation_table_import: Import
     link_translation_files_import: Import aus Dateien
 form:
     group_hg_translator_block_key: Schlüssel

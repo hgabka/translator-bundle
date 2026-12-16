@@ -6,15 +6,18 @@ use Doctrine\ORM\EntityManagerInterface;
 use Hgabka\TranslatorBundle\Admin\TranslationAdmin;
 use Hgabka\TranslatorBundle\Entity\Translation;
 use Hgabka\TranslatorBundle\Export\CsvExporter;
+use Hgabka\TranslatorBundle\Export\XlsxExporter;
 use Hgabka\TranslatorBundle\Import\CsvImporter;
 use Hgabka\TranslatorBundle\Import\FileImporter;
 use Hgabka\TranslatorBundle\Import\ImportResult;
+use Hgabka\TranslatorBundle\Import\XlsxImporter;
 use Hgabka\TranslatorBundle\Repository\TranslationRepository;
 use Hgabka\TranslatorBundle\Translation\CacheManager;
 use InvalidArgumentException;
 use Sonata\AdminBundle\Controller\CRUDController;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -41,6 +44,8 @@ class TranslationAdminController extends CRUDController
         private readonly CsvImporter $csvImporter,
         private readonly FileImporter $fileImporter,
         private readonly CacheManager $cacheManager,
+        private readonly XlsxExporter $xlsxExporter,
+        private readonly XlsxImporter $xlsxImporter,
     ) {
     }
 
@@ -71,34 +76,46 @@ class TranslationAdminController extends CRUDController
         return new JsonResponse(['ok' => true, 'text' => $translation->getText($locale) ?? '']);
     }
 
-    public function csvExportAction(): Response
+    public function tableExportAction(Request $request): Response
     {
         $this->admin->checkAccess('export');
 
-        $content = $this->exporter->export(
-            $this->repository->findBy([], ['domain' => 'ASC', 'keyword' => 'ASC']),
-            $this->admin->getLocales(),
-        );
+        $form = $this->createFormBuilder(['format' => 'xlsx'], ['csrf_token_id' => 'hg_translator_export'])
+            ->add('format', ChoiceType::class, [
+                'label' => 'hg_translator.export.format',
+                'choices' => ['XLSX' => 'xlsx', 'CSV' => 'csv'],
+                'choice_translation_domain' => false,
+                'expanded' => true,
+            ])
+            ->getForm()
+        ;
+        $form->handleRequest($request);
 
-        $response = new Response($content);
-        $response->headers->set('Content-Type', 'text/csv; charset=UTF-8');
-        $response->headers->set('Content-Disposition', $response->headers->makeDisposition(
-            ResponseHeaderBag::DISPOSITION_ATTACHMENT,
-            'translations-' . date('Ymd-His') . '.csv',
-        ));
+        if ($form->isSubmitted() && $form->isValid()) {
+            $locales = $this->admin->getLocales();
 
-        return $response;
+            return 'csv' === $form->get('format')->getData()
+                ? $this->download($this->exporter->export($this->exported(), $locales), 'csv', 'text/csv; charset=UTF-8')
+                : $this->download($this->xlsxExporter->export($this->exported(), $locales), 'xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        }
+
+        return $this->render('@HgabkaTranslator/Admin/export.html.twig', [
+            'action' => 'table_export',
+            'form' => $form->createView(),
+            'admin' => $this->admin,
+            'base_template' => $this->admin->getTemplateRegistry()->getTemplate('layout'),
+        ]);
     }
 
-    public function csvImportAction(Request $request): Response
+    public function tableImportAction(Request $request): Response
     {
         $this->admin->checkAccess('create');
         $this->admin->checkAccess('edit');
 
-        $form = $this->createFormBuilder(null, ['csrf_token_id' => 'hg_translator_import_csv'])
+        $form = $this->createFormBuilder(null, ['csrf_token_id' => 'hg_translator_import_table'])
             ->add('file', FileType::class, [
-                'label' => 'hg_translator.import.csv.file',
-                'constraints' => [new File(extensions: ['csv'])],
+                'label' => 'hg_translator.import.table.file',
+                'constraints' => [new File(extensions: ['csv', 'xlsx'])],
             ])
             ->add('force', CheckboxType::class, ['label' => 'hg_translator.import.force', 'required' => false])
             ->getForm()
@@ -110,7 +127,9 @@ class TranslationAdminController extends CRUDController
             $file = $form->get('file')->getData();
 
             try {
-                $this->addImportFlash($this->csvImporter->import($file->getPathname(), (bool) $form->get('force')->getData()));
+                // the temporary file has no extension, the uploaded name tells the format
+                $importer = 'xlsx' === strtolower($file->getClientOriginalExtension()) ? $this->xlsxImporter : $this->csvImporter;
+                $this->addImportFlash($importer->import($file->getPathname(), (bool) $form->get('force')->getData()));
 
                 return $this->redirectToList();
             } catch (InvalidArgumentException $exception) {
@@ -118,8 +137,8 @@ class TranslationAdminController extends CRUDController
             }
         }
 
-        return $this->render('@HgabkaTranslator/Admin/import_csv.html.twig', [
-            'action' => 'csv_import',
+        return $this->render('@HgabkaTranslator/Admin/import_table.html.twig', [
+            'action' => 'table_import',
             'form' => $form->createView(),
             'admin' => $this->admin,
             'base_template' => $this->admin->getTemplateRegistry()->getTemplate('layout'),
@@ -161,6 +180,26 @@ class TranslationAdminController extends CRUDController
         }
 
         return $this->redirectToList();
+    }
+
+    /**
+     * @return list<Translation>
+     */
+    private function exported(): array
+    {
+        return $this->repository->findBy([], ['domain' => 'ASC', 'keyword' => 'ASC']);
+    }
+
+    private function download(string $content, string $extension, string $contentType): Response
+    {
+        $response = new Response($content);
+        $response->headers->set('Content-Type', $contentType);
+        $response->headers->set('Content-Disposition', $response->headers->makeDisposition(
+            ResponseHeaderBag::DISPOSITION_ATTACHMENT,
+            'translations-' . date('Ymd-His') . '.' . $extension,
+        ));
+
+        return $response;
     }
 
     private function addImportFlash(ImportResult $result): void
