@@ -8,7 +8,16 @@
         <div class="box-body">
             <p>{{ 'hg_translator.export.help'|trans({}, 'messages') }}</p>
             {{ form_start(form) }}
-                {{ form_widget(form) }}
+                {# by hand: the options of a required choice get no asterisk, only its label #}
+                <div class="form-group">
+                    <label class="control-label required">{{ form.format.vars.label|trans({}, 'messages') }}</label>
+                    {% for option in form.format %}
+                        <div class="radio">
+                            <label><input type="radio" id="{{ option.vars.id }}" name="{{ option.vars.full_name }}" value="{{ option.vars.value }}"{% if option.vars.checked %} checked{% endif %}> {{ option.vars.label }}</label>
+                        </div>
+                    {% endfor %}
+                </div>
+                {% do form.format.setRendered %}
                 <button type="submit" class="btn btn-primary">{{ 'hg_translator.export.submit'|trans({}, 'messages') }}</button>
                 <a class="btn btn-default" href="{{ admin.generateUrl('list') }}">{{ 'hg_translator.import.cancel'|trans({}, 'messages') }}</a>
             {{ form_end(form) }}

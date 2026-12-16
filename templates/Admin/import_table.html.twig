@@ -4,6 +4,8 @@
 {% block navbar_title %}{{ block('title') }}{% endblock %}
 
 {% block sonata_admin_content %}
+    {# only this theme: a global theme writing its own asterisk would double the one of the Sonata CSS #}
+    {% form_theme form with ['bootstrap_3_layout.html.twig'] only %}
     <div class="box box-primary">
         <div class="box-body">
             <p>{{ 'hg_translator.import.table.help'|trans({}, 'messages') }}</p>
