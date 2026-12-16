@@ -163,3 +163,7 @@ php vendor/bin/phpunit
 - XLSX export és import az adminban, közös „Export” és „Import” oldal a CSV-vel. A route-ok `table_export` és `table_import` lettek.
 - Új parancsok: `hgabka:translator:export` (YAML, CSV, XLSX) és `hgabka:translator:import-file`.
 - Új függőség: `phpoffice/phpspreadsheet`, `symfony/yaml`.
+
+### 8.12.1
+
+- Javítás: az export és import oldalon nem jelenik meg dupla csillag a kötelező mezőknél.
