@@ -138,3 +138,7 @@ php vendor/bin/phpunit
 ### 8.11.1
 
 - Javítás: a kulcs `updatedAt` mezője akkor is frissül, ha csak egy szövege változik (felvétel, módosítás, törlés).
+
+### 8.11.2
+
+- `ide-twig.json`: a PhpStorm is megtalálja a `@HgabkaTranslator` sablonokat.
