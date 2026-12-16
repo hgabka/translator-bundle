@@ -58,6 +58,18 @@ final class TextWriter
         }
     }
 
+    /**
+     * Sets the description of a known key; an existing one is only overwritten with the force flag. Not counted in
+     * the result, which is about the texts.
+     */
+    public function describe(string $domain, string $keyword, string $description): void
+    {
+        $translation = $this->translations[self::key($domain, $keyword)] ?? null;
+        if (null !== $translation && ($this->force || null === $translation->description || '' === $translation->description)) {
+            $translation->description = $description;
+        }
+    }
+
     public function flush(): void
     {
         $this->entityManager->flush();

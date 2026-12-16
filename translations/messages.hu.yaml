@@ -7,8 +7,11 @@ hg_translator:
     label:
       domain: Domain
       keyword: Kulcs
+      description: Leírás
       text: Szöveg
       missing: Hiányzó fordítás
+    help:
+      description: 'Segítség a fordítónak: mi ez a szöveg, hol jelenik meg. Az oldalon nem látszik.'
     block:
       texts: Szövegek
       key: Kulcs

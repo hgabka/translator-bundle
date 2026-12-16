@@ -43,10 +43,11 @@ final class CsvTest extends TestCase
         $translation = new Translation();
         $translation->domain = 'messages';
         $translation->keyword = 'a.b';
+        $translation->description = '-note';
         $translation->setTexts(['hu' => 'Szia, "világ"', 'en' => '=1+1']);
 
         $csv = new CsvExporter()->export([$translation], ['hu', 'en', 'de']);
 
-        self::assertSame("domain,key,hu,en,de\nmessages,a.b,\"Szia, \"\"világ\"\"\",'=1+1,\n", $csv);
+        self::assertSame("domain,key,description,hu,en,de\nmessages,a.b,'-note,\"Szia, \"\"világ\"\"\",'=1+1,\n", $csv);
     }
 }

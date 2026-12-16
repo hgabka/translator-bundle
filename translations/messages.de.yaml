@@ -7,8 +7,11 @@ hg_translator:
     label:
       domain: Domain
       keyword: Schlüssel
+      description: Beschreibung
       text: Text
       missing: Fehlende Übersetzung
+    help:
+      description: 'Hilfe für die Übersetzung: was der Text ist und wo er erscheint. Wird auf der Website nicht angezeigt.'
     block:
       texts: Texte
       key: Schlüssel

@@ -216,7 +216,11 @@ class TranslationAdmin extends AbstractAdmin
                 'sortable' => true,
                 'template' => '@HgabkaTranslator/Admin/list_domain.html.twig',
             ])
-            ->add('keyword', null, ['label' => 'hg_translator.label.keyword', 'sortable' => true])
+            ->add('keyword', null, [
+                'label' => 'hg_translator.label.keyword',
+                'sortable' => true,
+                'template' => '@HgabkaTranslator/Admin/list_keyword.html.twig',
+            ])
         ;
         foreach ($this->locales as $locale) {
             $list->add('text_' . $locale, null, [
@@ -274,6 +278,12 @@ class TranslationAdmin extends AbstractAdmin
             ->with('hg_translator.block.key', ['class' => 'col-md-4'])
                 ->add('domain', $domainType, $domainOptions)
                 ->add('keyword', TextType::class, ['label' => 'hg_translator.label.keyword'])
+                ->add('description', TextareaType::class, [
+                    'label' => 'hg_translator.label.description',
+                    'help' => 'hg_translator.help.description',
+                    'required' => false,
+                    'attr' => ['rows' => 4],
+                ])
             ->end()
             ->with('hg_translator.block.texts', ['class' => 'col-md-8'])
                 ->add('translations', TranslationsType::class, [
