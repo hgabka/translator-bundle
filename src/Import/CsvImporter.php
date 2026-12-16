@@ -11,7 +11,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use function sprintf;
 
 /**
- * Imports a CSV made by the CsvExporter: domain, key and locale columns. Empty cells and unmanaged locales are
+ * Imports a CSV made by the CsvExporter: domain, key, optional description and locale columns. Empty cells and unmanaged locales are
  * ignored, so an import never deletes anything.
  */
 final readonly class CsvImporter
@@ -53,6 +53,7 @@ final readonly class CsvImporter
             if (false === $domainColumn || false === $keyColumn) {
                 throw new InvalidArgumentException('The CSV needs "domain" and "key" columns.');
             }
+            $descriptionColumn = array_search('description', $header, true);
             $localeColumns = [];
             foreach ($header as $index => $name) {
                 if (in_array($name, $this->locales, true)) {
@@ -72,6 +73,13 @@ final readonly class CsvImporter
                     $text = CsvFormat::unprotect((string) ($row[$index] ?? ''));
                     if ('' !== $text) {
                         $writer->write($domain, $keyword, $locale, $text);
+                    }
+                }
+                if (false !== $descriptionColumn) {
+                    // after the texts: it only belongs to a key that exists
+                    $description = CsvFormat::unprotect((string) ($row[$descriptionColumn] ?? ''));
+                    if ('' !== $description) {
+                        $writer->describe($domain, $keyword, $description);
                     }
                 }
             }

@@ -2,7 +2,6 @@
 
 namespace Hgabka\TranslatorBundle\Entity;
 
-use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -10,6 +9,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Hgabka\Doctrine\Translatable\Annotation as Hgabka;
 use Hgabka\Doctrine\Translatable\TranslatableInterface;
 use Hgabka\TranslatorBundle\Repository\TranslationRepository;
+use Hgabka\UtilsBundle\Traits\TimestampableEntity;
 use Hgabka\UtilsBundle\Traits\TranslatableTrait;
 
 /**
@@ -18,9 +18,10 @@ use Hgabka\UtilsBundle\Traits\TranslatableTrait;
 #[ORM\Entity(repositoryClass: TranslationRepository::class)]
 #[ORM\Table(name: 'hg_translator_translation')]
 #[ORM\UniqueConstraint(name: 'hg_translator_domain_keyword', columns: ['domain', 'keyword'])]
-#[ORM\HasLifecycleCallbacks]
 class Translation implements TranslatableInterface
 {
+    use TimestampableEntity;
+
     use TranslatableTrait;
 
     #[ORM\Id]
@@ -34,11 +35,11 @@ class Translation implements TranslatableInterface
     #[ORM\Column(length: 255)]
     public string $keyword = '';
 
-    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
-    public private(set) DateTimeImmutable $createdAt;
-
-    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
-    public private(set) DateTimeImmutable $updatedAt;
+    /**
+     * A note for the translators about what the key is; not translated, never shown on the site.
+     */
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    public ?string $description = null;
 
     /**
      * @var Collection<string, TranslationValue>
@@ -49,18 +50,11 @@ class Translation implements TranslatableInterface
     public function __construct()
     {
         $this->translations = new ArrayCollection();
-        $this->createdAt = $this->updatedAt = new DateTimeImmutable();
     }
 
     public function __toString(): string
     {
         return $this->domain . ':' . $this->keyword;
-    }
-
-    #[ORM\PreUpdate]
-    public function touch(): void
-    {
-        $this->updatedAt = new DateTimeImmutable();
     }
 
     /**

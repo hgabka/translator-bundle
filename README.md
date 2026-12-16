@@ -20,7 +20,16 @@ bin/console doctrine:migrations:diff
 bin/console doctrine:migrations:migrate
 ```
 
-Szükséges még: `hgabka/utils-bundle`, `hgabka/doctrine-translatable-bundle`, `a2lix/translation-form-bundle`, Sonata admin.
+A `createdAt` / `updatedAt` mezőket a Gedmo timestampable tölti, ezért a projektben be kell kapcsolni (enélkül új kulcs nem menthető):
+
+```yaml
+stof_doctrine_extensions:
+    orm:
+        default:
+            timestampable: true
+```
+
+Szükséges még: `hgabka/utils-bundle`, `stof/doctrine-extensions-bundle`, `hgabka/doctrine-translatable-bundle`, `a2lix/translation-form-bundle`, Sonata admin.
 
 ## Konfiguráció
 
@@ -99,7 +108,7 @@ security:
 ## Import / export
 
 - Fájlokból: admin „Import fájlokból” vagy `bin/console hgabka:translator:import [--force] [--bundle=NévBundle]`. Alapból csak a hiányzó szövegeket adja hozzá, `--force`-szal felülír.
-- CSV oszlopok: `domain, key, <nyelvek>`. Az import az üres cellákat kihagyja, törölni nem töröl. A `= + - @` kezdetű cellák exportkor védő aposztrófot kapnak (táblázatkezelő formulák ellen), importkor ez lekerül.
+- CSV oszlopok: `domain, key, description, <nyelvek>`. A `description` a fordítónak szóló megjegyzés a kulcshoz (nem fordítható, az oldalon nem jelenik meg); importkor az oszlop elhagyható, meglévő leírást csak `force` ír felül. Az import az üres cellákat kihagyja, törölni nem töröl. A `= + - @` kezdetű cellák exportkor védő aposztrófot kapnak (táblázatkezelő formulák ellen), importkor ez lekerül.
 
 ## Tesztek
 
@@ -120,3 +129,8 @@ php vendor/bin/phpunit
 ### 8.10.2
 
 - Javítás: a lista oldalcíme (`title` és `navbar_title`) a lista saját sablonjában is meg van adva, így az olyan projektekben is megjelenik, ahol a lista sablon a breadcrumbból építi a címet.
+
+### 8.11.0
+
+- Új `description` mező a kulcsokhoz (űrlap, lista, CSV export/import). **Migráció kell** (`hg_translator_translation.description`).
+- A `createdAt` / `updatedAt` a `TimestampableEntity` traitet használja: `getCreatedAt()` / `getUpdatedAt()` a publikus property-k helyett.

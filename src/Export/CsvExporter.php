@@ -8,7 +8,7 @@ use RuntimeException;
 use function sprintf;
 
 /**
- * Columns: domain, key, then one column per locale.
+ * Columns: domain, key, description, then one column per locale.
  */
 final class CsvExporter
 {
@@ -25,9 +25,9 @@ final class CsvExporter
             throw new RuntimeException('The temporary stream cannot be opened.');
         }
 
-        $this->put($stream, ['domain', 'key', ...$locales]);
+        $this->put($stream, ['domain', 'key', 'description', ...$locales]);
         foreach ($translations as $translation) {
-            $row = [$translation->domain, $translation->keyword];
+            $row = [$translation->domain, $translation->keyword, $translation->description ?? ''];
             foreach ($locales as $locale) {
                 $row[] = $translation->getText($locale) ?? '';
             }
