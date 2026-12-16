@@ -134,3 +134,7 @@ php vendor/bin/phpunit
 
 - Új `description` mező a kulcsokhoz (űrlap, lista, CSV export/import). **Migráció kell** (`hg_translator_translation.description`).
 - A `createdAt` / `updatedAt` a `TimestampableEntity` traitet használja: `getCreatedAt()` / `getUpdatedAt()` a publikus property-k helyett.
+
+### 8.11.1
+
+- Javítás: a kulcs `updatedAt` mezője akkor is frissül, ha csak egy szövege változik (felvétel, módosítás, törlés).
