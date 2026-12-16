@@ -3,7 +3,7 @@
 Adatbázisban tárolt fordítások Sonata adminnal. A Symfony `Translator` osztályát nem cseréli le: egy `database` loadert ad hozzá, ezért az adatbázis szövegei felülírják a fájlokban lévőket, ami nincs az adatbázisban, azt a fájlok adják.
 
 - Sonata admin: lista nyelvenként egy oszloppal, **szerkesztés a listában**, szűrők (domain, kulcs, szöveg, hiányzó fordítás), nyelvenként tabos űrlap (a2lix)
-- Import fájlokból (`translations/` és beállított bundle-ök), CSV export és import
+- Import fájlokból (`translations/` és beállított bundle-ök), CSV és XLSX export és import
 - Cache karbantartás: automatikus ürítés mentéskor, parancs és admin gomb
 - Toolbar panel: az oldalon használt és hiányzó kulcsok, szerkesztő linkkel (debug módban)
 
@@ -110,6 +110,21 @@ security:
 - Fájlokból: admin „Import fájlokból” vagy `bin/console hgabka:translator:import [--force] [--bundle=NévBundle]`. Alapból csak a hiányzó szövegeket adja hozzá, `--force`-szal felülír.
 - CSV oszlopok: `domain, key, description, <nyelvek>`. A `description` a fordítónak szóló megjegyzés a kulcshoz (nem fordítható, az oldalon nem jelenik meg); importkor az oszlop elhagyható, meglévő leírást csak `force` ír felül. Az import az üres cellákat kihagyja, törölni nem töröl. A `= + - @` kezdetű cellák exportkor védő aposztrófot kapnak (táblázatkezelő formulák ellen), importkor ez lekerül.
 
+### XLSX
+
+Az admin „Export” gombja egy oldalt nyit, ahol XLSX vagy CSV választható (az oszlopok azonosak), az „Import” oldal mindkét formátumot fogadja (XLSX-nél az első munkalapot olvassa). Az XLSX celláit szövegként írja, ezért ott nincs szükség a védő aposztrófra.
+
+### Parancssorból
+
+```bash
+bin/console hgabka:translator:export var/export                          # YAML: domain.locale.yaml fájlok a mappába
+bin/console hgabka:translator:export var/t.xlsx --format=xlsx            # vagy csv
+bin/console hgabka:translator:export var/export --locale=en --domain=messages
+bin/console hgabka:translator:import-file var/t.xlsx [--force]           # csv, xlsx vagy domain.locale.yaml
+```
+
+A YAML-ban a leírásnak nincs helye, az csak a CSV-ben és az XLSX-ben utazik.
+
 ## Tesztek
 
 ```bash
@@ -142,3 +157,9 @@ php vendor/bin/phpunit
 ### 8.11.2
 
 - `ide-twig.json`: a PhpStorm is megtalálja a `@HgabkaTranslator` sablonokat.
+
+### 8.12.0
+
+- XLSX export és import az adminban, közös „Export” és „Import” oldal a CSV-vel. A route-ok `table_export` és `table_import` lettek.
+- Új parancsok: `hgabka:translator:export` (YAML, CSV, XLSX) és `hgabka:translator:import-file`.
+- Új függőség: `phpoffice/phpspreadsheet`, `symfony/yaml`.

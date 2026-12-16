@@ -176,12 +176,12 @@ class TranslationAdmin extends AbstractAdmin
     #[Override]
     protected function configureRoutes(RouteCollectionInterface $collection): void
     {
-        // the CSV export and import replace the export of Sonata
+        // the table (CSV, XLSX) export and import replace the export of Sonata
         $collection->remove('export');
         $collection->remove('show');
         $collection->add('inline_save', 'inline-save', [], ['_method' => 'POST']);
-        $collection->add('csv_export', 'csv-export');
-        $collection->add('csv_import', 'csv-import');
+        $collection->add('table_export', 'table-export');
+        $collection->add('table_import', 'table-import');
         $collection->add('files_import', 'files-import');
         $collection->add('cache_clear', 'cache-clear');
     }
@@ -191,7 +191,7 @@ class TranslationAdmin extends AbstractAdmin
     {
         if ('list' === $action) {
             // the route => the permission it needs
-            foreach (['csv_export' => 'export', 'csv_import' => 'create', 'files_import' => 'create', 'cache_clear' => 'edit'] as $route => $permission) {
+            foreach (['table_export' => 'export', 'table_import' => 'create', 'files_import' => 'create', 'cache_clear' => 'edit'] as $route => $permission) {
                 if ($this->hasRoute($route) && $this->hasAccess($permission)) {
                     $buttonList[$route] = ['template' => '@HgabkaTranslator/Admin/button.html.twig', 'route' => $route];
                 }

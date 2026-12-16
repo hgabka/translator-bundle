@@ -16,17 +16,21 @@ hg_translator:
       texts: Szövegek
       key: Kulcs
     action:
-      csv_export: CSV export
-      csv_import: CSV import
+      table_export: Export
+      table_import: Import
       files_import: Import fájlokból
       cache_clear: Cache ürítése
+    export:
+      format: Formátum
+      help: 'Az összes kulcs minden nyelvvel: domain, key, description, majd nyelvenként egy oszlop.'
+      submit: Letöltés
     import:
       force: Meglévő szövegek felülírása
       submit: Import
       cancel: Mégse
-      csv:
-        file: CSV fájl
-        help: 'Oszlopok: domain, key, majd nyelvenként egy oszlop. Az üres cellákat az import kihagyja, törölni nem töröl.'
+      table:
+        file: CSV vagy XLSX fájl
+        help: 'Oszlopok: domain, key, description (elhagyható), majd nyelvenként egy oszlop. XLSX-nél az első munkalap számít. Az üres cellákat az import kihagyja, törölni nem töröl.'
       files:
         help: A projekt translations mappájának és a beállított bundle-ök fordítófájljainak betöltése az adatbázisba. Alapból csak a hiányzó szövegek kerülnek be.
     flash:
@@ -48,7 +52,8 @@ breadcrumb:
     link_translation_list: Fordítások
     link_translation_create: Új fordítás
     link_translation_edit: Szerkesztés
-    link_translation_csv_import: CSV import
+    link_translation_table_export: Export
+    link_translation_table_import: Import
     link_translation_files_import: Import fájlokból
 form:
     group_hg_translator_block_key: Kulcs

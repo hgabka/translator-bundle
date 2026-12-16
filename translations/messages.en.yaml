@@ -16,17 +16,21 @@ hg_translator:
       texts: Texts
       key: Key
     action:
-      csv_export: CSV export
-      csv_import: CSV import
+      table_export: Export
+      table_import: Import
       files_import: Import from files
       cache_clear: Clear cache
+    export:
+      format: Format
+      help: 'All the keys with every language: domain, key, description, then one column per locale.'
+      submit: Download
     import:
       force: Overwrite existing texts
       submit: Import
       cancel: Cancel
-      csv:
-        file: CSV file
-        help: 'Columns: domain, key, then one column per locale. Empty cells are skipped; an import never deletes anything.'
+      table:
+        file: CSV or XLSX file
+        help: 'Columns: domain, key, description (optional), then one column per locale. Of an XLSX the first sheet is read. Empty cells are skipped; an import never deletes anything.'
       files:
         help: Loads the translation files of the project translations directory and of the configured bundles into the database. By default only the missing texts are added.
     flash:
@@ -48,7 +52,8 @@ breadcrumb:
     link_translation_list: Translations
     link_translation_create: New translation
     link_translation_edit: Edit
-    link_translation_csv_import: CSV import
+    link_translation_table_export: Export
+    link_translation_table_import: Import
     link_translation_files_import: Import from files
 form:
     group_hg_translator_block_key: Key
