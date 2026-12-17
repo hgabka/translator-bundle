@@ -22,7 +22,7 @@ hg_translator:
       cache_clear: Cache ürítése
     export:
       format: Formátum
-      help: 'Az összes kulcs minden nyelvvel: domain, key, description, majd nyelvenként egy oszlop.'
+      help: 'Az összes kulcs minden nyelvvel: Domain, Key, Description, majd nyelvenként egy oszlop.'
       submit: Letöltés
     import:
       force: Meglévő szövegek felülírása
@@ -30,7 +30,7 @@ hg_translator:
       cancel: Mégse
       table:
         file: CSV vagy XLSX fájl
-        help: 'Oszlopok: domain, key, description (elhagyható), majd nyelvenként egy oszlop. XLSX-nél az első munkalap számít. Az üres cellákat az import kihagyja, törölni nem töröl.'
+        help: 'Oszlopok: Domain, Key, Description (elhagyható), majd nyelvenként egy oszlop (a nyelv angol neve vagy a kódja). XLSX-nél az első munkalap számít. Az üres cellákat az import kihagyja, törölni nem töröl.'
       files:
         help: A projekt translations mappájának és a beállított bundle-ök fordítófájljainak betöltése az adatbázisba. Alapból csak a hiányzó szövegek kerülnek be.
     flash:

@@ -22,7 +22,7 @@ hg_translator:
       cache_clear: Cache leeren
     export:
       format: Format
-      help: 'Alle Schlüssel mit allen Sprachen: domain, key, description, danach eine Spalte je Sprache.'
+      help: 'Alle Schlüssel mit allen Sprachen: Domain, Key, Description, danach eine Spalte je Sprache.'
       submit: Herunterladen
     import:
       force: Vorhandene Texte überschreiben
@@ -30,7 +30,7 @@ hg_translator:
       cancel: Abbrechen
       table:
         file: CSV- oder XLSX-Datei
-        help: 'Spalten: domain, key, description (optional), danach eine Spalte je Sprache. Bei XLSX wird das erste Blatt gelesen. Leere Zellen werden übersprungen; ein Import löscht nie etwas.'
+        help: 'Spalten: Domain, Key, Description (optional), danach eine Spalte je Sprache (englischer Name oder Code). Bei XLSX wird das erste Blatt gelesen. Leere Zellen werden übersprungen; ein Import löscht nie etwas.'
       files:
         help: Lädt die Übersetzungsdateien des Projekts und der konfigurierten Bundles in die Datenbank. Standardmäßig werden nur fehlende Texte ergänzt.
     flash:

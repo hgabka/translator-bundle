@@ -22,7 +22,7 @@ hg_translator:
       cache_clear: Clear cache
     export:
       format: Format
-      help: 'All the keys with every language: domain, key, description, then one column per locale.'
+      help: 'All the keys with every language: Domain, Key, Description, then one column per locale.'
       submit: Download
     import:
       force: Overwrite existing texts
@@ -30,7 +30,7 @@ hg_translator:
       cancel: Cancel
       table:
         file: CSV or XLSX file
-        help: 'Columns: domain, key, description (optional), then one column per locale. Of an XLSX the first sheet is read. Empty cells are skipped; an import never deletes anything.'
+        help: 'Columns: Domain, Key, Description (optional), then one column per locale (English name of the language or its code). Of an XLSX the first sheet is read. Empty cells are skipped; an import never deletes anything.'
       files:
         help: Loads the translation files of the project translations directory and of the configured bundles into the database. By default only the missing texts are added.
     flash:
