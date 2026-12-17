@@ -25,7 +25,7 @@ final class XlsxTest extends TestCase
         unlink($path);
 
         self::assertSame(
-            [['domain', 'key', 'description', 'hu', 'en'], ['messages', 'a.b', 'note', "első\nmásodik", '=1+1']],
+            [['Domain', 'Key', 'Description', 'Hungarian', 'English'], ['messages', 'a.b', 'note', "első\nmásodik", '=1+1']],
             $sheet->toArray(null, false, false),
         );
         self::assertSame('s', $sheet->getCell('E2')->getDataType());

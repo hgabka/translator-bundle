@@ -108,7 +108,7 @@ security:
 ## Import / export
 
 - Fájlokból: admin „Import fájlokból” vagy `bin/console hgabka:translator:import [--force] [--bundle=NévBundle]`. Alapból csak a hiányzó szövegeket adja hozzá, `--force`-szal felülír.
-- CSV oszlopok: `domain, key, description, <nyelvek>`. A `description` a fordítónak szóló megjegyzés a kulcshoz (nem fordítható, az oldalon nem jelenik meg); importkor az oszlop elhagyható, meglévő leírást csak `force` ír felül. Az import az üres cellákat kihagyja, törölni nem töröl. A `= + - @` kezdetű cellák exportkor védő aposztrófot kapnak (táblázatkezelő formulák ellen), importkor ez lekerül.
+- CSV oszlopok: `Domain, Key, Description, <nyelvek>`. A nyelvoszlopok fejléce a nyelv angol neve (`Hungarian`, `English`); importkor a nyelvkód (`hu`, `en`) is jó, a fejlécekben a kis- és nagybetű nem számít. A `description` a fordítónak szóló megjegyzés a kulcshoz (nem fordítható, az oldalon nem jelenik meg); importkor az oszlop elhagyható, meglévő leírást csak `force` ír felül. Az import az üres cellákat kihagyja, törölni nem töröl. A `= + - @` kezdetű cellák exportkor védő aposztrófot kapnak (táblázatkezelő formulák ellen), importkor ez lekerül.
 
 ### XLSX
 
@@ -167,3 +167,7 @@ php vendor/bin/phpunit
 ### 8.12.1
 
 - Javítás: az export és import oldalon nem jelenik meg dupla csillag a kötelező mezőknél.
+
+### 8.12.2
+
+- A CSV és XLSX export fejlécei nagybetűsek, a nyelvoszlopoké a nyelv angol neve (`Hungarian`, `English`). A korábbi fejlécű fájlok is importálhatók.

@@ -5,12 +5,14 @@ namespace Hgabka\TranslatorBundle\Tests\Export;
 use Hgabka\TranslatorBundle\Entity\Translation;
 use Hgabka\TranslatorBundle\Export\CsvExporter;
 use Hgabka\TranslatorBundle\Export\CsvFormat;
+use Hgabka\TranslatorBundle\Export\TableRows;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(CsvExporter::class)]
 #[CoversClass(CsvFormat::class)]
+#[CoversClass(TableRows::class)]
 final class CsvTest extends TestCase
 {
     /**
@@ -48,6 +50,16 @@ final class CsvTest extends TestCase
 
         $csv = new CsvExporter()->export([$translation], ['hu', 'en', 'de']);
 
-        self::assertSame("domain,key,description,hu,en,de\nmessages,a.b,'-note,\"Szia, \"\"világ\"\"\",'=1+1,\n", $csv);
+        self::assertSame("Domain,Key,Description,Hungarian,English,German\nmessages,a.b,'-note,\"Szia, \"\"világ\"\"\",'=1+1,\n", $csv);
+    }
+
+    public function testAColumnIsFoundByLanguageNameOrCode(): void
+    {
+        $locales = ['hu', 'en_GB'];
+
+        self::assertSame('hu', TableRows::localeOfColumn('Hungarian', $locales));
+        self::assertSame('hu', TableRows::localeOfColumn(' HU ', $locales));
+        self::assertSame('en_GB', TableRows::localeOfColumn(TableRows::languageName('en_GB'), $locales));
+        self::assertNull(TableRows::localeOfColumn('German', $locales));
     }
 }

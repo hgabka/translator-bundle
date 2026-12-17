@@ -3,12 +3,14 @@
 namespace Hgabka\TranslatorBundle\Import;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Hgabka\TranslatorBundle\Export\TableRows;
 use Hgabka\TranslatorBundle\Repository\TranslationRepository;
 use InvalidArgumentException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
- * Imports the rows of a table (CSV or XLSX): domain, key, optional description and locale columns. Empty cells and
+ * Imports the rows of a table (CSV or XLSX): domain, key, optional description and locale columns. A locale column is
+ * headed by the English name of the language or by the locale code, the headers are case insensitive. Empty cells and
  * unmanaged locales are ignored, so an import never deletes anything.
  */
 final readonly class TableImporter
@@ -41,7 +43,7 @@ final readonly class TableImporter
 
         foreach ($rows as $row) {
             if (null === $writer) {
-                $header = array_map(trim(...), $row);
+                $header = array_map(static fn (string $name): string => mb_strtolower(trim($name)), $row);
                 $domainColumn = array_search('domain', $header, true);
                 $keyColumn = array_search('key', $header, true);
                 if (false === $domainColumn || false === $keyColumn) {
@@ -49,8 +51,9 @@ final readonly class TableImporter
                 }
                 $descriptionColumn = array_search('description', $header, true);
                 foreach ($header as $index => $name) {
-                    if (in_array($name, $this->locales, true)) {
-                        $localeColumns[$name] = $index;
+                    $locale = TableRows::localeOfColumn($name, $this->locales);
+                    if (null !== $locale) {
+                        $localeColumns[$locale] = $index;
                     }
                 }
                 $writer = new TextWriter($this->entityManager, $this->repository, $result, $force, array_map(strval(...), array_keys($this->domains)));
