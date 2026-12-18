@@ -6,20 +6,25 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Hgabka\Doctrine\Translatable\Annotation as Hgabka;
 use Hgabka\Doctrine\Translatable\Entity\TranslationTrait;
-use Hgabka\Doctrine\Translatable\TranslatableInterface;
 use Hgabka\Doctrine\Translatable\TranslationInterface;
 
+/**
+ * @implements TranslationInterface<Translation>
+ */
 #[ORM\Entity]
 #[ORM\Table(name: 'hg_translator_value')]
 class TranslationValue implements TranslationInterface
 {
+    /**
+     * @use TranslationTrait<Translation>
+     */
     use TranslationTrait;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     protected ?string $text = null;
 
     #[Hgabka\Translatable(targetEntity: Translation::class)]
-    private ?TranslatableInterface $translatable = null; // @phpstan-ignore property.unusedType
+    private ?Translation $translatable = null;
 
     public function getText(): ?string
     {

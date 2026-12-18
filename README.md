@@ -171,3 +171,7 @@ php vendor/bin/phpunit
 ### 8.12.2
 
 - A CSV és XLSX export fejlécei nagybetűsek, a nyelvoszlopoké a nyelv angol neve (`Hungarian`, `English`). A korábbi fejlécű fájlok is importálhatók.
+
+## 8.13.0
+
+- A `Translation` és a `TranslationValue` típusos (`@implements TranslatableInterface<TranslationValue>`, `TranslationInterface<Translation>`); a `Translation` megkapta az absztrakttá vált `getTranslationEntityClass()` metódust. A Doctrine leképezésből kikerült az `alias` opció (DoctrineBundle 3.4 deprecation, az ORM nem támogat entitás névtér aliast). Követelmény: `hgabka/utils-bundle` ^8.12.0.

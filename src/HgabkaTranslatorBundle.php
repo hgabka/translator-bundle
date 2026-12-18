@@ -94,7 +94,6 @@ class HgabkaTranslatorBundle extends AbstractBundle
                         'is_bundle' => false,
                         'dir' => __DIR__ . '/Entity',
                         'prefix' => 'Hgabka\TranslatorBundle\Entity',
-                        'alias' => 'HgabkaTranslator',
                     ],
                 ],
             ],

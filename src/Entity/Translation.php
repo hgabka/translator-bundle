@@ -14,6 +14,8 @@ use Hgabka\UtilsBundle\Traits\TranslatableTrait;
 
 /**
  * One translation key of a domain; the texts are its translations (TranslationValue), one per locale.
+ *
+ * @implements TranslatableInterface<TranslationValue>
  */
 #[ORM\Entity(repositoryClass: TranslationRepository::class)]
 #[ORM\Table(name: 'hg_translator_translation')]
@@ -22,6 +24,9 @@ class Translation implements TranslatableInterface
 {
     use TimestampableEntity;
 
+    /**
+     * @use TranslatableTrait<TranslationValue>
+     */
     use TranslatableTrait;
 
     #[ORM\Id]
@@ -42,7 +47,7 @@ class Translation implements TranslatableInterface
     public ?string $description = null;
 
     /**
-     * @var Collection<string, TranslationValue>
+     * @var Collection<int|string, TranslationValue>
      */
     #[Hgabka\Translations(targetEntity: TranslationValue::class)]
     private Collection $translations;
@@ -55,6 +60,11 @@ class Translation implements TranslatableInterface
     public function __toString(): string
     {
         return $this->domain . ':' . $this->keyword;
+    }
+
+    public static function getTranslationEntityClass(): string
+    {
+        return TranslationValue::class;
     }
 
     /**
