@@ -24,7 +24,7 @@ class TranslationValue implements TranslationInterface
     protected ?string $text = null;
 
     #[Hgabka\Translatable(targetEntity: Translation::class)]
-    private ?Translation $translatable = null;
+    protected ?Translation $translatable = null;
 
     public function getText(): ?string
     {
