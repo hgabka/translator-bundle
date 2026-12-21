@@ -33,6 +33,8 @@ class HgabkaTranslatorBundle extends AbstractBundle
                     ->end()
                 ->end()
                 ->arrayNode('domains')
+                    // the domain names are used as they are ("app-admin"): a dash in a key stays a dash
+                    ->normalizeKeys(false)
                     ->info('The domains the editors can choose from: domain => label (shown in the admin, a translation key of the messages domain). Imports only touch these.')
                     ->useAttributeAsKey('name')
                     ->scalarPrototype()->end()
