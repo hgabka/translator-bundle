@@ -175,3 +175,7 @@ php vendor/bin/phpunit
 ## 8.13.0
 
 - A `Translation` és a `TranslationValue` típusos (`@implements TranslatableInterface<TranslationValue>`, `TranslationInterface<Translation>`); a `Translation` megkapta az absztrakttá vált `getTranslationEntityClass()` metódust. A Doctrine leképezésből kikerült az `alias` opció (DoctrineBundle 3.4 deprecation, az ORM nem támogat entitás névtér aliast). Követelmény: `hgabka/utils-bundle` ^8.12.0.
+
+## 8.13.1
+
+- A `hgabka_translator.domains` kulcsai (a domain nevek) kötőjellel együtt maradnak meg: a Symfony konfig a tömbkulcsokban a kötőjelet aláhúzásra cserélte, így az `app-admin` domain `app_admin` lett volna, és az import, a szűrő és az adatbázis sor nem találta volna.
