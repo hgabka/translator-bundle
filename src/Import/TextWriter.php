@@ -2,7 +2,9 @@
 
 namespace Hgabka\TranslatorBundle\Import;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Exception\ORMException;
 use Hgabka\TranslatorBundle\Entity\Translation;
 use Hgabka\TranslatorBundle\Repository\TranslationRepository;
 
@@ -70,6 +72,10 @@ final class TextWriter
         }
     }
 
+    /**
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     */
     public function flush(): void
     {
         $this->entityManager->flush();

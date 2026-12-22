@@ -9,6 +9,9 @@ use Doctrine\ORM\Events;
 use Doctrine\ORM\PersistentCollection;
 use Hgabka\TranslatorBundle\Entity\Translation;
 use Hgabka\TranslatorBundle\Entity\TranslationValue;
+use LogicException;
+use Psr\Cache\InvalidArgumentException;
+use Symfony\Component\Filesystem\Exception\IOException;
 
 /**
  * Whatever writes the translations (admin, import, command, application code): the caches are cleared after the
@@ -45,6 +48,11 @@ final class CacheInvalidationListener
         }
     }
 
+    /**
+     * @throws IOException
+     * @throws InvalidArgumentException
+     * @throws LogicException
+     */
     public function postFlush(PostFlushEventArgs $args): void
     {
         if ($this->dirty) {

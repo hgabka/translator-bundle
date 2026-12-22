@@ -6,6 +6,7 @@ use Hgabka\TranslatorBundle\Export\CsvExporter;
 use Hgabka\TranslatorBundle\Export\XlsxExporter;
 use Hgabka\TranslatorBundle\Export\YamlExporter;
 use Hgabka\TranslatorBundle\Repository\TranslationRepository;
+use RuntimeException;
 use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
@@ -31,6 +32,8 @@ final readonly class ExportCommand
     /**
      * @param list<string> $locale
      * @param list<string> $domain
+     *
+     * @throws RuntimeException
      */
     public function __invoke(
         SymfonyStyle $io,

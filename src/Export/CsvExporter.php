@@ -10,7 +10,7 @@ use function sprintf;
 /**
  * Columns: domain, key, description, then one column per locale.
  */
-final class CsvExporter
+final readonly class CsvExporter
 {
     /**
      * @param iterable<Translation> $translations

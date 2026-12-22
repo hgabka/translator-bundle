@@ -2,7 +2,10 @@
 
 namespace Hgabka\TranslatorBundle\Command;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
+use Doctrine\ORM\Exception\ORMException;
 use Hgabka\TranslatorBundle\Import\FileImporter;
+use InvalidArgumentException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Style\SymfonyStyle;
@@ -16,6 +19,10 @@ final readonly class ImportCommand
 
     /**
      * @param null|list<string> $bundle
+     *
+     * @throws InvalidArgumentException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
      */
     public function __invoke(
         SymfonyStyle $io,

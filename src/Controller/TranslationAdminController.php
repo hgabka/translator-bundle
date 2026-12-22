@@ -2,7 +2,9 @@
 
 namespace Hgabka\TranslatorBundle\Controller;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Exception\ORMException;
 use Hgabka\TranslatorBundle\Admin\TranslationAdmin;
 use Hgabka\TranslatorBundle\Entity\Translation;
 use Hgabka\TranslatorBundle\Export\CsvExporter;
@@ -16,9 +18,14 @@ use Hgabka\TranslatorBundle\Translation\CacheManager;
 use InvalidArgumentException;
 use Sonata\AdminBundle\Controller\CRUDController;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
+use Symfony\Component\Filesystem\Exception\IOException;
+use Symfony\Component\Form\Exception\LogicException;
+use Symfony\Component\Form\Exception\OutOfBoundsException;
+use Symfony\Component\Form\Exception\RuntimeException;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
+use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -51,6 +58,11 @@ class TranslationAdminController extends CRUDController
 
     /**
      * Saves one text from the list: POST id, locale, text and the CSRF token.
+     *
+     * @throws BadRequestException
+     * @throws InvalidArgumentException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
      */
     public function inlineSaveAction(Request $request): JsonResponse
     {
@@ -76,6 +88,13 @@ class TranslationAdminController extends CRUDController
         return new JsonResponse(['ok' => true, 'text' => $translation->getText($locale) ?? '']);
     }
 
+    /**
+     * @throws LogicException
+     * @throws OutOfBoundsException
+     * @throws RuntimeException
+     * @throws \RuntimeException
+     * @throws InvalidArgumentException
+     */
     public function tableExportAction(Request $request): Response
     {
         $this->admin->checkAccess('export');
@@ -107,6 +126,14 @@ class TranslationAdminController extends CRUDController
         ]);
     }
 
+    /**
+     * @throws LogicException
+     * @throws OutOfBoundsException
+     * @throws RuntimeException
+     * @throws \LogicException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     */
     public function tableImportAction(Request $request): Response
     {
         $this->admin->checkAccess('create');
@@ -145,6 +172,15 @@ class TranslationAdminController extends CRUDController
         ]);
     }
 
+    /**
+     * @throws InvalidArgumentException
+     * @throws LogicException
+     * @throws OutOfBoundsException
+     * @throws RuntimeException
+     * @throws \LogicException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     */
     public function filesImportAction(Request $request): Response
     {
         $this->admin->checkAccess('create');
@@ -170,6 +206,12 @@ class TranslationAdminController extends CRUDController
         ]);
     }
 
+    /**
+     * @throws BadRequestException
+     * @throws \LogicException
+     * @throws IOException
+     * @throws \Psr\Cache\InvalidArgumentException
+     */
     public function cacheClearAction(Request $request): RedirectResponse
     {
         $this->admin->checkAccess('edit');
@@ -190,6 +232,9 @@ class TranslationAdminController extends CRUDController
         return $this->repository->findBy([], ['domain' => 'ASC', 'keyword' => 'ASC']);
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     private function download(string $content, string $extension, string $contentType): Response
     {
         $response = new Response($content);
@@ -202,6 +247,9 @@ class TranslationAdminController extends CRUDController
         return $response;
     }
 
+    /**
+     * @throws \LogicException
+     */
     private function addImportFlash(ImportResult $result): void
     {
         $this->addFlash('sonata_flash_success', $this->trans('hg_translator.flash.imported', [

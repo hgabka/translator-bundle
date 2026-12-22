@@ -2,6 +2,8 @@
 
 namespace Hgabka\TranslatorBundle\Command;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
+use Doctrine\ORM\Exception\ORMException;
 use Hgabka\TranslatorBundle\Import\CsvImporter;
 use Hgabka\TranslatorBundle\Import\TranslationFileImporter;
 use Hgabka\TranslatorBundle\Import\XlsxImporter;
@@ -23,6 +25,10 @@ final readonly class ImportFileCommand
     ) {
     }
 
+    /**
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     */
     public function __invoke(
         SymfonyStyle $io,
         #[Argument(description: 'A .csv, .xlsx or domain.locale.yaml file')]

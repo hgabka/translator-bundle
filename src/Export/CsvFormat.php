@@ -6,7 +6,7 @@ namespace Hgabka\TranslatorBundle\Export;
  * The CSV conventions shared by the export and the import. A cell starting with = + - @ (or a control character)
  * would be a formula in a spreadsheet, so the export protects it with a leading apostrophe and the import removes it.
  */
-final class CsvFormat
+final readonly class CsvFormat
 {
     public const string DELIMITER = ',';
     public const string ENCLOSURE = '"';

@@ -6,6 +6,7 @@ use DateTimeImmutable;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 use Doctrine\ORM\Event\OnFlushEventArgs;
 use Doctrine\ORM\Events;
+use Doctrine\ORM\ORMInvalidArgumentException;
 use Hgabka\TranslatorBundle\Entity\Translation;
 use Hgabka\TranslatorBundle\Entity\TranslationValue;
 
@@ -14,8 +15,11 @@ use Hgabka\TranslatorBundle\Entity\TranslationValue;
  * updatedAt of the key when a text of it is added, changed or removed.
  */
 #[AsDoctrineListener(event: Events::onFlush)]
-final class TouchListener
+final readonly class TouchListener
 {
+    /**
+     * @throws ORMInvalidArgumentException
+     */
     public function onFlush(OnFlushEventArgs $args): void
     {
         $entityManager = $args->getObjectManager();

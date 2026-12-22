@@ -12,7 +12,7 @@ use RuntimeException;
 /**
  * Columns as in the CSV. Every cell is written as a string, so a text starting with "=" stays a text.
  */
-final class XlsxExporter
+final readonly class XlsxExporter
 {
     /**
      * @param iterable<Translation> $translations

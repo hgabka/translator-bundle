@@ -2,7 +2,9 @@
 
 namespace Hgabka\TranslatorBundle\Import;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Exception\ORMException;
 use Hgabka\TranslatorBundle\Repository\TranslationRepository;
 use InvalidArgumentException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -32,7 +34,9 @@ final readonly class TranslationFileImporter
     }
 
     /**
-     * @throws InvalidArgumentException when the name has no domain and managed locale, or the file cannot be loaded
+     * @throws InvalidArgumentException           when the name has no domain and managed locale, or the file cannot be loaded
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
      */
     public function import(string $path, bool $force = false): ImportResult
     {

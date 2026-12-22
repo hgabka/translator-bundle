@@ -7,6 +7,8 @@ use Hgabka\TranslatorBundle\Controller\TranslationAdminController;
 use Hgabka\TranslatorBundle\Entity\Translation;
 use Hgabka\TranslatorBundle\Entity\TranslationValue;
 use Hgabka\UtilsBundle\Form\Type\StaticControlType;
+use InvalidArgumentException;
+use LogicException;
 use Override;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Datagrid\DatagridInterface;
@@ -106,6 +108,8 @@ class TranslationAdmin extends AbstractAdmin
 
     /**
      * The translated label of a domain; the domain itself when it is not among the configured ones.
+     *
+     * @throws InvalidArgumentException
      */
     public function getDomainLabel(string $domain): string
     {
@@ -207,6 +211,9 @@ class TranslationAdmin extends AbstractAdmin
         return array_intersect_key($actions, ['delete' => true]);
     }
 
+    /**
+     * @throws LogicException
+     */
     #[Override]
     protected function configureListFields(ListMapper $list): void
     {
@@ -236,6 +243,9 @@ class TranslationAdmin extends AbstractAdmin
         ]);
     }
 
+    /**
+     * @throws LogicException
+     */
     #[Override]
     protected function configureDatagridFilters(DatagridMapper $filter): void
     {
@@ -269,6 +279,9 @@ class TranslationAdmin extends AbstractAdmin
         ;
     }
 
+    /**
+     * @throws LogicException
+     */
     #[Override]
     protected function configureFormFields(FormMapper $form): void
     {
@@ -348,6 +361,8 @@ class TranslationAdmin extends AbstractAdmin
     /**
      * A single configured domain is only shown, more of them are a select. A key of an unconfigured domain (an older
      * import) keeps its domain as a choice, so it can still be edited.
+     *
+     * @throws InvalidArgumentException
      *
      * @return array{class-string<FormTypeInterface>, array<string, mixed>}
      */

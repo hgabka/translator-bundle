@@ -3,6 +3,7 @@
 namespace Hgabka\TranslatorBundle\Translation;
 
 use Hgabka\TranslatorBundle\Repository\TranslationRepository;
+use Psr\Cache\InvalidArgumentException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
@@ -46,6 +47,9 @@ final readonly class CatalogueProvider
         }
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function invalidate(string $locale): void
     {
         $this->cache->delete(self::cacheKey($locale));

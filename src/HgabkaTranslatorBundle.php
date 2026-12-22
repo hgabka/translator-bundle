@@ -3,6 +3,7 @@
 namespace Hgabka\TranslatorBundle;
 
 use Hgabka\TranslatorBundle\DependencyInjection\Compiler\TranslatorResourcePass;
+use InvalidArgumentException;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -13,6 +14,9 @@ class HgabkaTranslatorBundle extends AbstractBundle
 {
     protected string $extensionAlias = 'hgabka_translator';
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function configure(DefinitionConfigurator $definition): void
     {
         $definition->rootNode()

@@ -2,8 +2,12 @@
 
 namespace Hgabka\TranslatorBundle\Translation;
 
+use LogicException;
+use Psr\Cache\InvalidArgumentException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Filesystem\Exception\IOException;
 use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\Finder\Exception\DirectoryNotFoundException;
 use Symfony\Component\Finder\Finder;
 
 /**
@@ -26,6 +30,10 @@ final readonly class CacheManager
     }
 
     /**
+     * @throws IOException
+     * @throws InvalidArgumentException
+     * @throws LogicException
+     *
      * @return int the number of removed catalogue files
      */
     public function clear(): int
@@ -37,6 +45,11 @@ final readonly class CacheManager
         return $this->clearCatalogueFiles();
     }
 
+    /**
+     * @throws DirectoryNotFoundException
+     * @throws IOException
+     * @throws LogicException
+     */
     private function clearCatalogueFiles(): int
     {
         if (!is_dir($this->translatorCacheDir)) {

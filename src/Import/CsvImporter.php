@@ -2,6 +2,8 @@
 
 namespace Hgabka\TranslatorBundle\Import;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
+use Doctrine\ORM\Exception\ORMException;
 use Hgabka\TranslatorBundle\Export\CsvFormat;
 use InvalidArgumentException;
 
@@ -17,7 +19,9 @@ final readonly class CsvImporter
     }
 
     /**
-     * @throws InvalidArgumentException when the file cannot be read or has no domain and key columns
+     * @throws InvalidArgumentException           when the file cannot be read or has no domain and key columns
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
      */
     public function import(string $path, bool $force = false): ImportResult
     {
@@ -25,6 +29,8 @@ final readonly class CsvImporter
     }
 
     /**
+     * @throws InvalidArgumentException
+     *
      * @return iterable<list<string>>
      */
     private function rows(string $path): iterable

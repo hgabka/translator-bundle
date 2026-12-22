@@ -2,7 +2,9 @@
 
 namespace Hgabka\TranslatorBundle\Import;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Exception\ORMException;
 use Hgabka\TranslatorBundle\Export\TableRows;
 use Hgabka\TranslatorBundle\Repository\TranslationRepository;
 use InvalidArgumentException;
@@ -32,7 +34,9 @@ final readonly class TableImporter
     /**
      * @param iterable<list<string>> $rows the header first
      *
-     * @throws InvalidArgumentException when the table is empty or has no domain and key columns
+     * @throws InvalidArgumentException           when the table is empty or has no domain and key columns
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
      */
     public function import(iterable $rows, bool $force = false): ImportResult
     {

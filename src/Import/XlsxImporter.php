@@ -2,6 +2,8 @@
 
 namespace Hgabka\TranslatorBundle\Import;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
+use Doctrine\ORM\Exception\ORMException;
 use InvalidArgumentException;
 use PhpOffice\PhpSpreadsheet\Reader\Exception as ReaderException;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
@@ -18,7 +20,9 @@ final readonly class XlsxImporter
     }
 
     /**
-     * @throws InvalidArgumentException when the file is not an XLSX or has no domain and key columns
+     * @throws InvalidArgumentException           when the file is not an XLSX or has no domain and key columns
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
      */
     public function import(string $path, bool $force = false): ImportResult
     {

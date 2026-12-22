@@ -121,8 +121,8 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-master": "8.12.x-dev",
-            "dev-v8": "8.12.x-dev"
+            "dev-master": "8.x-dev",
+            "dev-v8": "8.x-dev"
         }
     }
 }

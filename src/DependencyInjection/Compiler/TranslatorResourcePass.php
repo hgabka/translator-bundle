@@ -7,14 +7,24 @@ use Hgabka\TranslatorBundle\Translation\DatabaseLoader;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
+use Symfony\Component\DependencyInjection\Exception\BadMethodCallException;
+use Symfony\Component\DependencyInjection\Exception\InvalidArgumentException;
+use Symfony\Component\DependencyInjection\Exception\ParameterNotFoundException;
+use Symfony\Component\DependencyInjection\Exception\ServiceNotFoundException;
 use Symfony\Component\DependencyInjection\Reference;
 
 /**
  * Adds the database resource of every managed locale to the translator. The translator adds its file resources
  * first, so the database overrides them.
  */
-final class TranslatorResourcePass implements CompilerPassInterface
+final readonly class TranslatorResourcePass implements CompilerPassInterface
 {
+    /**
+     * @throws BadMethodCallException
+     * @throws InvalidArgumentException
+     * @throws ParameterNotFoundException
+     * @throws ServiceNotFoundException
+     */
     public function process(ContainerBuilder $container): void
     {
         if (!$container->hasDefinition('translator.default')) {

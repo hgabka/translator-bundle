@@ -9,7 +9,7 @@ use Symfony\Component\Yaml\Yaml;
  * Translation files as Symfony reads them: one "domain.locale.yaml" per domain and locale, with flat keys. The
  * descriptions have no place in this format.
  */
-final class YamlExporter
+final readonly class YamlExporter
 {
     /**
      * @param iterable<Translation> $translations

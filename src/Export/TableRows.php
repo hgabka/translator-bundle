@@ -11,7 +11,7 @@ use Symfony\Component\Intl\Locales;
  * the English name of the language. The header does not depend on the language of the admin, so a file can be imported
  * by anyone.
  */
-final class TableRows
+final readonly class TableRows
 {
     private function __construct()
     {

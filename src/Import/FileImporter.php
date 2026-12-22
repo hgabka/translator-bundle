@@ -2,7 +2,9 @@
 
 namespace Hgabka\TranslatorBundle\Import;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Exception\ORMException;
 use Hgabka\TranslatorBundle\Repository\TranslationRepository;
 use InvalidArgumentException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -40,7 +42,9 @@ final readonly class FileImporter
      * @param bool              $force   overwrite the texts already in the database; otherwise only the missing ones are added
      * @param null|list<string> $bundles the bundles to read besides the project; null: the configured ones
      *
-     * @throws InvalidArgumentException when a bundle is not registered in the kernel
+     * @throws InvalidArgumentException           when a bundle is not registered in the kernel
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
      */
     public function import(bool $force = false, ?array $bundles = null): ImportResult
     {
@@ -69,6 +73,8 @@ final readonly class FileImporter
 
     /**
      * @param list<string> $bundles
+     *
+     * @throws InvalidArgumentException
      *
      * @return list<string> the existing translation directories
      */
