@@ -102,7 +102,15 @@
                         if (!result.ok) { throw new Error(result.error); }
                         show(result.text);
                     })
-                    .catch(function () { alert(config.dataset.error); show(original); })
+                    .catch(function () {
+                        // the dialog of hgabka/utils-bundle where the layout has it, else the one of the browser
+                        if (window.myAlert && document.getElementById('alertifyDialog')) {
+                            window.myAlert(config.dataset.error);
+                        } else {
+                            window.alert(config.dataset.error);
+                        }
+                        show(original);
+                    })
                     .finally(function () { cell.classList.remove('is-saving'); });
             }
             area.addEventListener('blur', save);
