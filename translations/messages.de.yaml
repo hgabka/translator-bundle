@@ -29,6 +29,8 @@ hg_translator:
       submit: Importieren
       cancel: Abbrechen
       table:
+        browse: 'Durchsuchen…'
+        no_file: 'Keine Datei ausgewählt'
         file: CSV- oder XLSX-Datei
         help: 'Spalten: Domain, Key, Description (optional), danach eine Spalte je Sprache (englischer Name oder Code). Bei XLSX wird das erste Blatt gelesen. Leere Zellen werden übersprungen; ein Import löscht nie etwas.'
       files:

@@ -29,6 +29,8 @@ hg_translator:
       submit: Import
       cancel: Cancel
       table:
+        browse: 'Browse…'
+        no_file: 'No file selected'
         file: CSV or XLSX file
         help: 'Columns: Domain, Key, Description (optional), then one column per locale (English name of the language or its code). Of an XLSX the first sheet is read. Empty cells are skipped; an import never deletes anything.'
       files:

@@ -29,6 +29,8 @@ hg_translator:
       submit: Import
       cancel: Mégse
       table:
+        browse: 'Tallózás…'
+        no_file: 'Nincs fájl kiválasztva'
         file: CSV vagy XLSX fájl
         help: 'Oszlopok: Domain, Key, Description (elhagyható), majd nyelvenként egy oszlop (a nyelv angol neve vagy a kódja). XLSX-nél az első munkalap számít. Az üres cellákat az import kihagyja, törölni nem töröl.'
       files:
