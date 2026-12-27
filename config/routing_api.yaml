@@ -1,0 +1,8 @@
+# Opt-in headless JSON API of the translations:
+#
+# hgabka_translator_api:
+#     resource: '@HgabkaTranslatorBundle/config/routing_api.yaml'
+#     prefix: /api/v1
+hgabka_translator_api:
+    resource: '@HgabkaTranslatorBundle/src/Controller/TranslationApiController.php'
+    type: attribute

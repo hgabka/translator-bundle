@@ -179,3 +179,25 @@ php vendor/bin/phpunit
 ## 8.13.1
 
 - A `hgabka_translator.domains` kulcsai (a domain nevek) kötőjellel együtt maradnak meg: a Symfony konfig a tömbkulcsokban a kötőjelet aláhúzásra cserélte, így az `app-admin` domain `app_admin` lett volna, és az import, a szűrő és az adatbázis sor nem találta volna.
+
+## Headless JSON API
+
+Opt-in: az útvonalakat a kívánt prefixszel kell importálni.
+
+```yaml
+hgabka_translator_api:
+    resource: '@HgabkaTranslatorBundle/config/routing_api.yaml'
+    prefix: /api/v1
+```
+
+| Végpont | Válasz |
+| --- | --- |
+| `GET /translations/{locale}/{domain}` | `{locale, domain, messages}`: a fájlok és az adatbázis együtt, a hiányzó kulcsok a tartalék nyelvből |
+
+```yaml
+hgabka_translator:
+    api:
+        domains: ['frontend']   # alapból üres: az admin és az e-mailek szövegei ne kerüljenek ki
+```
+
+Ha a node-bundle (8.24) is telepítve van, a végpontok bekerülnek a `GET /openapi.json` leírásba, a hibák JSON-ok és a válaszok sütimentesek.
