@@ -9,6 +9,9 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Translation\Translator;
 
+/**
+ * @coversNothing
+ */
 class TranslationApiControllerTest extends TestCase
 {
     public function testTheFallbackFillsWhatIsMissing(): void

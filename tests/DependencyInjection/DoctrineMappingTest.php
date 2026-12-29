@@ -15,7 +15,7 @@ final class DoctrineMappingTest extends TestCase
     {
         $container = new ContainerBuilder();
         // the extension that takes the prepended configuration (the bundle only needs one to exist)
-        $container->registerExtension(new class() extends Extension {
+        $container->registerExtension(new class extends Extension {
             public function getAlias(): string
             {
                 return 'doctrine';

@@ -6,24 +6,13 @@ use Hgabka\TranslatorBundle\DependencyInjection\Compiler\TranslatorResourcePass;
 use Hgabka\TranslatorBundle\Translation\DatabaseLoader;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use stdClass;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 
 #[CoversClass(TranslatorResourcePass::class)]
 final class BundleTest extends TestCase
 {
-    private function container(array $parameters): ContainerBuilder
-    {
-        $container = new ContainerBuilder();
-        $container->setParameter('kernel.default_locale', 'hu');
-        foreach ($parameters as $name => $value) {
-            $container->setParameter($name, $value);
-        }
-        $container->setDefinition('translator.default', new Definition(\stdClass::class));
-
-        return $container;
-    }
-
     public function testTheConfiguredLocalesGetADatabaseResource(): void
     {
         $container = $this->container(['hgabka_translator.locales' => ['hu', 'en']]);
@@ -57,5 +46,17 @@ final class BundleTest extends TestCase
         new TranslatorResourcePass()->process($container);
 
         self::assertFalse($container->hasParameter('hgabka_translator.locales'));
+    }
+
+    private function container(array $parameters): ContainerBuilder
+    {
+        $container = new ContainerBuilder();
+        $container->setParameter('kernel.default_locale', 'hu');
+        foreach ($parameters as $name => $value) {
+            $container->setParameter($name, $value);
+        }
+        $container->setDefinition('translator.default', new Definition(stdClass::class));
+
+        return $container;
     }
 }

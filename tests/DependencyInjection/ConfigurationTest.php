@@ -6,6 +6,9 @@ use Hgabka\TranslatorBundle\HgabkaTranslatorBundle;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
+/**
+ * @coversNothing
+ */
 final class ConfigurationTest extends TestCase
 {
     public function testTheNamesOfTheDomainsKeepTheirDashes(): void
