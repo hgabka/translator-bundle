@@ -125,6 +125,28 @@ bin/console hgabka:translator:import-file var/t.xlsx [--force]           # csv, 
 
 A YAML-ban a leírásnak nincs helye, az csak a CSV-ben és az XLSX-ben utazik.
 
+## Headless JSON API
+
+Opt-in: az útvonalakat a kívánt prefixszel kell importálni.
+
+```yaml
+hgabka_translator_api:
+    resource: '@HgabkaTranslatorBundle/config/routing_api.yaml'
+    prefix: /api/v1
+```
+
+| Végpont | Válasz |
+| --- | --- |
+| `GET /translations/{locale}/{domain}` | `{locale, domain, messages}`: a fájlok és az adatbázis együtt, a hiányzó kulcsok a tartalék nyelvből |
+
+```yaml
+hgabka_translator:
+    api:
+        domains: ['frontend']   # alapból üres: az admin és az e-mailek szövegei ne kerüljenek ki
+```
+
+Ha a node-bundle (8.24) is telepítve van, a végpontok bekerülnek a `GET /openapi.json` leírásba, a hibák JSON-ok és a válaszok sütimentesek.
+
 ## Tesztek
 
 ```bash
@@ -172,32 +194,22 @@ php vendor/bin/phpunit
 
 - A CSV és XLSX export fejlécei nagybetűsek, a nyelvoszlopoké a nyelv angol neve (`Hungarian`, `English`). A korábbi fejlécű fájlok is importálhatók.
 
-## 8.13.0
+### 8.13.0
 
 - A `Translation` és a `TranslationValue` típusos (`@implements TranslatableInterface<TranslationValue>`, `TranslationInterface<Translation>`); a `Translation` megkapta az absztrakttá vált `getTranslationEntityClass()` metódust. A Doctrine leképezésből kikerült az `alias` opció (DoctrineBundle 3.4 deprecation, az ORM nem támogat entitás névtér aliast). Követelmény: `hgabka/utils-bundle` ^8.12.0.
 
-## 8.13.1
+### 8.13.1
 
 - A `hgabka_translator.domains` kulcsai (a domain nevek) kötőjellel együtt maradnak meg: a Symfony konfig a tömbkulcsokban a kötőjelet aláhúzásra cserélte, így az `app-admin` domain `app_admin` lett volna, és az import, a szűrő és az adatbázis sor nem találta volna.
 
-## Headless JSON API
+### 8.13.4
 
-Opt-in: az útvonalakat a kívánt prefixszel kell importálni.
+- A sikertelen mentés hibája a `hgabka/utils-bundle` `myAlert` ablakában jelenik meg.
 
-```yaml
-hgabka_translator_api:
-    resource: '@HgabkaTranslatorBundle/config/routing_api.yaml'
-    prefix: /api/v1
-```
+### 8.13.5
 
-| Végpont | Válasz |
-| --- | --- |
-| `GET /translations/{locale}/{domain}` | `{locale, domain, messages}`: a fájlok és az adatbázis együtt, a hiányzó kulcsok a tartalék nyelvből |
+- A táblázat-import fájlválasztó gombja az admin nyelvén jelenik meg.
 
-```yaml
-hgabka_translator:
-    api:
-        domains: ['frontend']   # alapból üres: az admin és az e-mailek szövegei ne kerüljenek ki
-```
+### 8.14.0
 
-Ha a node-bundle (8.24) is telepítve van, a végpontok bekerülnek a `GET /openapi.json` leírásba, a hibák JSON-ok és a válaszok sütimentesek.
+- Headless API: a publikus domainek üzenetei (lásd [Headless JSON API](#headless-json-api)).
