@@ -155,30 +155,33 @@ php vendor/bin/phpunit
 
 ## Változások
 
-### 8.10.0
+### 8.14.0
 
-- Első kiadás: adatbázisban tárolt fordítások Sonata adminnal (inline szerkesztés, a2lix nyelvi tabok, konfigurálható domainek, nyelvoszlop-választó), konfigurálható cache pool (Redis is), CSV export/import, import fájlokból, cache parancsok és toolbar panel.
+- Headless API: a publikus domainek üzenetei (lásd [Headless JSON API](#headless-json-api)).
 
-### 8.10.1
+### 8.13.5
 
-- A domain címkéje (`domains`) fordítási kulcs, a lista domain oszlopa is a lefordított címkét mutatja (a nyers domain a `title`-ben); az alapértelmezett címke a bundle `hg_translator.domain.messages` kulcsa.
+- A táblázat-import fájlválasztó gombja az admin nyelvén jelenik meg.
 
-### 8.10.2
+### 8.13.4
 
-- Javítás: a lista oldalcíme (`title` és `navbar_title`) a lista saját sablonjában is meg van adva, így az olyan projektekben is megjelenik, ahol a lista sablon a breadcrumbból építi a címet.
+- A sikertelen mentés hibája a `hgabka/utils-bundle` `myAlert` ablakában jelenik meg.
 
-### 8.11.0
+### 8.13.1
 
-- Új `description` mező a kulcsokhoz (űrlap, lista, CSV export/import). **Migráció kell** (`hg_translator_translation.description`).
-- A `createdAt` / `updatedAt` a `TimestampableEntity` traitet használja: `getCreatedAt()` / `getUpdatedAt()` a publikus property-k helyett.
+- A `hgabka_translator.domains` kulcsai (a domain nevek) kötőjellel együtt maradnak meg: a Symfony konfig a tömbkulcsokban a kötőjelet aláhúzásra cserélte, így az `app-admin` domain `app_admin` lett volna, és az import, a szűrő és az adatbázis sor nem találta volna.
 
-### 8.11.1
+### 8.13.0
 
-- Javítás: a kulcs `updatedAt` mezője akkor is frissül, ha csak egy szövege változik (felvétel, módosítás, törlés).
+- A `Translation` és a `TranslationValue` típusos (`@implements TranslatableInterface<TranslationValue>`, `TranslationInterface<Translation>`); a `Translation` megkapta az absztrakttá vált `getTranslationEntityClass()` metódust. A Doctrine leképezésből kikerült az `alias` opció (DoctrineBundle 3.4 deprecation, az ORM nem támogat entitás névtér aliast). Követelmény: `hgabka/utils-bundle` ^8.12.0.
 
-### 8.11.2
+### 8.12.2
 
-- `ide-twig.json`: a PhpStorm is megtalálja a `@HgabkaTranslator` sablonokat.
+- A CSV és XLSX export fejlécei nagybetűsek, a nyelvoszlopoké a nyelv angol neve (`Hungarian`, `English`). A korábbi fejlécű fájlok is importálhatók.
+
+### 8.12.1
+
+- Javítás: az export és import oldalon nem jelenik meg dupla csillag a kötelező mezőknél.
 
 ### 8.12.0
 
@@ -186,30 +189,27 @@ php vendor/bin/phpunit
 - Új parancsok: `hgabka:translator:export` (YAML, CSV, XLSX) és `hgabka:translator:import-file`.
 - Új függőség: `phpoffice/phpspreadsheet`, `symfony/yaml`.
 
-### 8.12.1
+### 8.11.2
 
-- Javítás: az export és import oldalon nem jelenik meg dupla csillag a kötelező mezőknél.
+- `ide-twig.json`: a PhpStorm is megtalálja a `@HgabkaTranslator` sablonokat.
 
-### 8.12.2
+### 8.11.1
 
-- A CSV és XLSX export fejlécei nagybetűsek, a nyelvoszlopoké a nyelv angol neve (`Hungarian`, `English`). A korábbi fejlécű fájlok is importálhatók.
+- Javítás: a kulcs `updatedAt` mezője akkor is frissül, ha csak egy szövege változik (felvétel, módosítás, törlés).
 
-### 8.13.0
+### 8.11.0
 
-- A `Translation` és a `TranslationValue` típusos (`@implements TranslatableInterface<TranslationValue>`, `TranslationInterface<Translation>`); a `Translation` megkapta az absztrakttá vált `getTranslationEntityClass()` metódust. A Doctrine leképezésből kikerült az `alias` opció (DoctrineBundle 3.4 deprecation, az ORM nem támogat entitás névtér aliast). Követelmény: `hgabka/utils-bundle` ^8.12.0.
+- Új `description` mező a kulcsokhoz (űrlap, lista, CSV export/import). **Migráció kell** (`hg_translator_translation.description`).
+- A `createdAt` / `updatedAt` a `TimestampableEntity` traitet használja: `getCreatedAt()` / `getUpdatedAt()` a publikus property-k helyett.
 
-### 8.13.1
+### 8.10.2
 
-- A `hgabka_translator.domains` kulcsai (a domain nevek) kötőjellel együtt maradnak meg: a Symfony konfig a tömbkulcsokban a kötőjelet aláhúzásra cserélte, így az `app-admin` domain `app_admin` lett volna, és az import, a szűrő és az adatbázis sor nem találta volna.
+- Javítás: a lista oldalcíme (`title` és `navbar_title`) a lista saját sablonjában is meg van adva, így az olyan projektekben is megjelenik, ahol a lista sablon a breadcrumbból építi a címet.
 
-### 8.13.4
+### 8.10.1
 
-- A sikertelen mentés hibája a `hgabka/utils-bundle` `myAlert` ablakában jelenik meg.
+- A domain címkéje (`domains`) fordítási kulcs, a lista domain oszlopa is a lefordított címkét mutatja (a nyers domain a `title`-ben); az alapértelmezett címke a bundle `hg_translator.domain.messages` kulcsa.
 
-### 8.13.5
+### 8.10.0
 
-- A táblázat-import fájlválasztó gombja az admin nyelvén jelenik meg.
-
-### 8.14.0
-
-- Headless API: a publikus domainek üzenetei (lásd [Headless JSON API](#headless-json-api)).
+- Első kiadás: adatbázisban tárolt fordítások Sonata adminnal (inline szerkesztés, a2lix nyelvi tabok, konfigurálható domainek, nyelvoszlop-választó), konfigurálható cache pool (Redis is), CSV export/import, import fájlokból, cache parancsok és toolbar panel.
